@@ -1,4 +1,4 @@
-name: rise_team_1
+name: rise_team_2
 
 channels:
   - conda-forge
@@ -8,6 +8,8 @@ dependencies:
   - python=3.12
   - pandas
   - numpy
+  - lightgbm
+  - scikit-learn
   - matplotlib
   - sqlalchemy
   - pymysql
@@ -19,3 +21,20 @@ dependencies:
   - geopandas
   - shapely
   - holidays
+  - pip
+  - pip:
+      - fastapi
+      - python-multipart
+      - uvicorn[standard]
+      - pydantic-settings
+      - langchain==0.3.27
+      - langchain-community==0.3.31
+      - langchain-openai==0.3.35
+      - langchain-text-splitters==0.3.11
+      - openai==2.3.0
+      - sqlglot==30.35.0
+      - sentence-transformers==5.1.1
+      - langchain-core
+      - langchain-huggingface==0.3.0
+      - faiss-cpu==1.14.3
+      - transformers>=4.41,<5

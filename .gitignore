@@ -4,3 +4,7 @@ backup
 
 database/init/*dump-rise_db*.sql
 temp
+
+package-lock.json
+__pycache__
+*pyc
