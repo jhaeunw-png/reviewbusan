@@ -1,0 +1,17 @@
+.visitor-ranking-unit { white-space: nowrap; font-size: 10px; color: #8c9fbe; }
+.visitor-ranking { min-height: 250px; }
+.visitor-ranking-row { display: grid; grid-template-columns: 20px 62px minmax(24px, 1fr) 64px; align-items: center; gap: 10px; width: 100%; min-height: 50px; padding: 12px 0; border: 0; border-radius: 6px; background: transparent; text-align: left; font-size: 12px; color: #566c96; }
+.visitor-ranking-row:hover, .visitor-ranking-row.selected { background: #f4f6ff; }
+.visitor-ranking-rank { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 4px; background: #a5b6ff; color: #fff; font-size: 12px; }
+.visitor-ranking-rank.first { background: #ffa45e; }
+.visitor-ranking-name { white-space: nowrap; }
+.visitor-ranking-track { height: 6px; overflow: hidden; border-radius: 2px; background: #f0f3fc; }
+.visitor-ranking-track i { display: block; height: 100%; background: #818dff; }
+.visitor-ranking-row > strong { text-align: right; font-size: 12px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.visitor-ranking-highlight { margin-top: 24px; padding: 20px; border-radius: 8px; background: #f6f8ff; }
+.visitor-ranking-highlight small { font-size: 12px; color: #8b9fc2; }
+.visitor-ranking-highlight h3 { margin: 8px 0 12px; font-size: 15px; color: #7088b3; }
+.visitor-ranking-highlight p { margin: 0; font-size: 12px; line-height: 1.8; color: #8599bc; }
+.visitor-ranking-message { padding: 32px 0; color: #8b9bb7; font-size: 13px; }
+.visitor-ranking-message button { margin-top: 12px; padding: 6px 12px; border: 1px solid #dee5f8; border-radius: 6px; background: white; font-size: 12px; }
+@media (max-width: 760px) { .visitor-ranking-row { grid-template-columns: 20px 54px minmax(12px, 1fr) 58px; gap: 6px; } }

@@ -2,7 +2,6 @@ from fastapi import Query
 
 from controllers.errors import handle_service_error
 from services import sigungu
-from services import visit_patterns
 
 
 def get_sigungu(
@@ -12,15 +11,8 @@ def get_sigungu(
 
 
 def get_visit_patterns(
-    sgg_cd: str = Query(description="부산 구·군 코드(5자리)"),
     start_ym: str = Query(description="시작월(YYYY-MM)"),
     end_ym: str = Query(description="종료월(YYYY-MM)"),
+    sgg_cd: str = Query(description="부산 시군구 코드"),
 ):
-    return handle_service_error(visit_patterns.get_visit_patterns, sgg_cd, start_ym, end_ym)
-
-
-def get_region_visitor_comparison(
-    start_ym: str = Query(description="시작월(YYYY-MM)"),
-    end_ym: str = Query(description="종료월(YYYY-MM)"),
-):
-    return handle_service_error(visit_patterns.get_region_visitor_comparison, start_ym, end_ym)
+    return handle_service_error(sigungu.get_visit_patterns, start_ym, end_ym, sgg_cd)

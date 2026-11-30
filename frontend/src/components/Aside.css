@@ -1,0 +1,150 @@
+.aside {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 10;
+  width: var(--aside-width);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: linear-gradient(165deg, #fff 25%, #edf5ff);
+  border-right: 1px solid #e7edf9;
+}
+.aside-logo-area {
+  display: block;
+  flex-shrink: 0;
+  padding: 16px 14px 22px;
+  border-bottom: 1px solid #edf1f8;
+}
+.brand {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  height: 120px;
+  padding: 0 12px;
+  color: #1d345f;
+}
+.brand-logo {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  z-index: -1;
+  width: 136px;
+  height: auto;
+  max-width: none;
+  opacity: .16;
+  pointer-events: none;
+}
+.brand-text { display: flex; flex-direction: column; white-space: nowrap; padding-top: 0; }
+.brand-text strong { font-size: 36px; font-weight: 800; letter-spacing: -.055em; line-height: 1.2; }
+.brand-text span { margin-top: 8px; font-size: 9px; font-weight: 600; letter-spacing: .2em; color: #8294b4; }
+.brand-description {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  margin: 18px 12px 0;
+  font-size: 11.5px;
+  font-weight: 400;
+  color: #8b9bb4;
+  letter-spacing: -.035em;
+  line-height: 1.65;
+  text-align: left;
+}
+.brand-description span:first-child {
+  color: #6e84a7;
+  font-size: 12px;
+  font-weight: 500;
+}
+.aside-content {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 20px 14px 16px;
+}
+.aside nav { display: grid; gap: 8px; flex-shrink: 0; }
+.aside nav a {
+  display: flex;
+  align-items: center;
+  min-height: 46px;
+  padding: 10px 16px;
+  gap: 14px;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: -.025em;
+  line-height: 1.5;
+  white-space: nowrap;
+  color: #7385a5;
+}
+.aside nav a:hover { background: #edf1ff; }
+.aside nav a.active { background: #e1e9ff; color: #4b6dff; font-weight: 600; }
+.nav-icon { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 22px; width: 22px; height: 24px; }
+.nav-icon svg { width: 20px; height: 20px; }
+.aside-bottom {
+  position: relative;
+  isolation: isolate;
+  flex-shrink: 0;
+  min-height: 112px;
+  margin-top: auto;
+  padding: 0;
+}
+.aside-bridge {
+  position: absolute;
+  bottom: 0;
+  left: -14px;
+  z-index: -1;
+  display: block;
+  width: calc(100% + 28px);
+  max-width: none;
+  height: auto;
+  margin: 0;
+  transform: scaleX(-1);
+  opacity: .22;
+  pointer-events: none;
+}
+.aside-controls { flex-shrink: 0; padding: 12px 14px; border-top: 1px solid #e7edf9; }
+.collapse {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  width: 100%;
+  height: 42px;
+  padding: 0 16px;
+  margin: 0;
+  border: 1px solid #e1e8f3;
+  border-radius: 9px;
+  background: #ffffffa6;
+  color: #7184a3;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1;
+  transition: background .15s, color .15s, border-color .15s;
+}
+.collapse svg { flex-shrink: 0; }
+.collapse:hover { background: #edf2ff; border-color: #d1dcf5; color: #4b6dce; }
+.collapse:active { background: #e3ebff; }
+.is-collapsed .aside-logo-area { padding: 20px 10px 24px; }
+.is-collapsed .brand { height: 72px; justify-content: center; padding: 0; gap: 0; }
+.is-collapsed .brand-logo { position: static; width: 48px; flex-basis: 48px; opacity: .6; }
+.is-collapsed .brand-text { display: none; }
+.is-collapsed .aside-content { padding-inline: 12px; }
+.is-collapsed .aside nav a { justify-content: center; padding-inline: 0; gap: 0; }
+.is-collapsed .aside-controls { display: flex; justify-content: center; padding-inline: 12px; }
+.is-collapsed .collapse { width: 42px; justify-content: center; padding: 0; }
+@media (max-width: 760px) {
+  .aside-logo-area, .is-collapsed .aside-logo-area { padding: 16px 10px 20px; }
+  .brand, .is-collapsed .brand { height: 64px; justify-content: center; padding: 0; gap: 0; }
+  .brand-logo, .is-collapsed .brand-logo { position: static; width: 48px; flex-basis: 48px; opacity: .6; }
+  .brand-text { display: none; }
+  .brand-description { display: none; }
+  .aside-content { padding: 16px 10px; }
+  .aside nav a { justify-content: center; padding: 10px 0; gap: 0; font-size: 0; }
+  .aside-bottom, .aside-controls { display: none; }
+  .is-collapsed .aside-controls { display: none; }
+}

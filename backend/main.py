@@ -3,8 +3,11 @@ import uvicorn
 from fastapi import APIRouter, FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from routes import ages, auth, chatbot, countries, file, genders, industries, sidos, sigungu
-from services.health import check_db
+from routes import (
+    dashboard, nationalities, sidos, sigungu, spending,
+    stay_metrics, tourism, tourism_categories, visitors,
+)
+from controllers.health import get_health
 
 
 app = FastAPI(
@@ -23,8 +26,15 @@ app.add_middleware(
 api_router = APIRouter(prefix="/api")
 api_router.include_router(sidos.router)
 api_router.include_router(sigungu.router)
+api_router.include_router(dashboard.router)
+api_router.include_router(nationalities.router)
+api_router.include_router(tourism_categories.router)
+api_router.include_router(visitors.router)
+api_router.include_router(spending.router)
+api_router.include_router(tourism.router)
+api_router.include_router(stay_metrics.router)
 api_router.add_api_route(
-    "/health", check_db, methods=["GET"], tags=["상태 확인"],
+    "/health", get_health, methods=["GET"], tags=["상태 확인"],
     summary="데이터베이스 연결 확인",
     description="데이터베이스에 연결해 간단한 조회가 가능한지 확인합니다.",
 )
