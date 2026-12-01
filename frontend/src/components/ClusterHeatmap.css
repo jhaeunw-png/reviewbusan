@@ -1,0 +1,6 @@
+.cluster-heatmap { min-width: 0; }
+.cluster-heatmap-scroll { position: relative; width: 100%; max-width: 100%; overflow-x: auto; }
+.cluster-heatmap-loading { min-height: var(--heatmap-height, 440px); }
+.cluster-heatmap-error { min-height: var(--heatmap-height, 440px); display: flex; align-items: center; justify-content: center; gap: 12px; color: #8b9dbd; font-size: 12px; }
+.cluster-heatmap-error button { border: 1px solid #dee5f8; border-radius: 6px; padding: 5px 10px; background: #fff; }
+.cluster-heatmap-accessible { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

@@ -1,5 +1,8 @@
-.region-comparison { min-height: 290px; }
-.region-comparison-legend { display: flex; justify-content: flex-end; align-items: center; gap: 14px; margin: 4px 0 18px; font-size: 11px; color: #8999ba; }
+.region-comparison { min-height: 0; }
+.region-comparison-chart { position: relative; min-width: 0; min-height: 220px; }
+.region-comparison .loading-indicator-comparison { min-height: 220px; }
+.region-comparison-accessible { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.region-comparison-legend { display: flex; justify-content: flex-end; align-items: center; gap: 14px; margin: 0 0 6px; font-size: 11px; color: #8999ba; }
 .region-comparison-legend span { display: inline-flex; align-items: center; gap: 5px; }
 .region-comparison-legend i { width: 7px; height: 7px; border-radius: 1px; background: #8591ff; }
 .region-comparison-legend span:last-child i { background: #ced6e9; }

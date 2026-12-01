@@ -1,0 +1,11 @@
+.improvement-priorities { min-width: 0; min-height: 160px; }
+.improvement-priorities-legend { display: flex; justify-content: flex-end; align-items: center; gap: 5px; margin: 0 0 6px; font-size: 11px; color: #8999ba; }
+.improvement-priorities-legend i { width: 7px; height: 7px; background: #8591ff; }
+.improvement-priorities-row { display: grid; grid-template-columns: 62px minmax(0, 1fr) 48px; align-items: center; gap: 12px; min-height: 36px; font-size: 12px; }
+.improvement-priorities-track { height: 6px; border-radius: 5px; overflow: hidden; background: #f6eae8; }
+.improvement-priorities-track i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #ff8391, #ffb876); }
+.improvement-priorities-row strong { font-size: 10px; font-weight: 500; color: #ee8c8a; text-align: right; font-variant-numeric: tabular-nums; }
+.improvement-priorities-loading { min-height: 160px; }
+.improvement-priorities-message { min-height: 160px; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 10px; color: #8b9dbd; font-size: 12px; }
+.improvement-priorities-message button { border: 1px solid #dee5f8; border-radius: 6px; padding: 5px 10px; background: #fff; }
+@media (max-width: 760px) { .improvement-priorities-row { grid-template-columns: 54px minmax(0, 1fr) 44px; gap: 8px; } }

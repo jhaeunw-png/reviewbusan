@@ -1,0 +1,8 @@
+.loading-indicator { display: flex; align-items: center; justify-content: center; min-height: 140px; width: 100%; }
+.loading-indicator-ring { display: block; width: 30px; height: 30px; border: 3px solid #e8edff; border-top-color: #8591ff; border-radius: 50%; animation: loading-indicator-spin .8s linear infinite; }
+.loading-indicator-inline { display: inline-flex; width: auto; min-height: 0; vertical-align: middle; }
+.loading-indicator-inline .loading-indicator-ring { width: 16px; height: 16px; border-width: 2px; }
+.loading-indicator-chart { min-height: 282px; }
+.loading-indicator-comparison { min-height: 270px; }
+@keyframes loading-indicator-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .loading-indicator-ring { animation-duration: 2s; } }

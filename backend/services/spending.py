@@ -10,11 +10,11 @@ def get_industry_spending(start_ym, end_ym, sgg_cd=None):
     for row in result["industries"]:
         row["share_pct"] = round(row["spend_amt"] / total * 100, 2) if total else None
     return {"filters": dict(start_ym=start_ym, end_ym=end_ym, sgg_cd=sgg_cd),
-            "unit": "원자료 단위", **result}
+            "unit": "천원", **result}
 
 
 def get_spending_nationalities(start_ym, end_ym, sgg_cd=None, limit=10):
     validate_limit(limit)
     validate_filters(start_ym, end_ym, sgg_cd)
     return period_response(start_ym, end_ym, sgg_cd,
-                     spending.get_spending_nationalities(start_ym, end_ym, sgg_cd, limit), unit="원자료 단위")
+                     spending.get_spending_nationalities(start_ym, end_ym, sgg_cd, limit), unit="천원")

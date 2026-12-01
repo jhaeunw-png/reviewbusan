@@ -1,0 +1,8 @@
+.tourism-scatter { min-width: 0; }
+.tourism-scatter-chart { position: relative; min-width: 0; min-height: var(--scatter-height, 360px); }
+.tourism-scatter-loading { min-height: var(--scatter-height, 360px); }
+.tourism-scatter-meta { display: flex; justify-content: space-between; gap: 8px; font-size: 10px; color: #91a3c1; }
+.tourism-scatter-error { min-height: 300px; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 12px; color: #8b9dbd; font-size: 12px; }
+.tourism-scatter-error button { border: 1px solid #dee5f8; border-radius: 6px; padding: 6px 12px; background: #fff; }
+.tourism-scatter-accessible { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.tourism-scatter-accessible:focus-within { position: static; width: auto; height: auto; overflow: auto; clip-path: none; }

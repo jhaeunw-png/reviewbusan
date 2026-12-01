@@ -3,7 +3,7 @@ import { getAvailableYears } from '../api/dashboard';
 
 export default function useAvailableYears() {
   const [years, setYears] = useState([]);
-  const [selectedYear, setYear] = useState('');
+  const [selectedYear, setYear] = useState('all');
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
 
@@ -23,6 +23,6 @@ export default function useAvailableYears() {
     return () => controller.abort();
   }, []);
 
-  const year = years.includes(selectedYear) ? selectedYear : (years[0] || '');
+  const year = selectedYear === 'all' && years.length ? 'all' : years.includes(selectedYear) ? selectedYear : (years[0] || '');
   return { year, setYear, years, loading, error };
 }

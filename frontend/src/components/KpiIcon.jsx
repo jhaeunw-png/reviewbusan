@@ -10,8 +10,7 @@ const icons = {
     <circle cx="16.5" cy="13.5" r=".75" fill="currentColor" stroke="none" />
   </>,
   resources: <>
-    <circle cx="17.5" cy="6" r="2.5" />
-    <path d="m2 20 7-12 7 12H2Zm12-7 3-4 5 11h-6M6.7 12l2.3 2 2.3-2" />
+    <path d="m3 9 9-6 9 6H3ZM5 19h14M3 22h18M6 9v10m6-10v10m6-10v10" />
   </>,
   stays: <>
     <path d="M5 12V6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v6M3 18v3m18-3v3" />

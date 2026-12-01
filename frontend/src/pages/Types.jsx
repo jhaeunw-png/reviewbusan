@@ -1,6 +1,13 @@
-import BusanMap from '../components/BusanMap'
-import { typeRegionColors } from '../data/mapColors'
-import { useOutletContext } from 'react-router-dom'
-import { useState } from 'react'
-import { Card, Scatter, regions, types } from '../components/Dashboard'
-export default function Types(){const p=useOutletContext();const [type,setType]=useState(1);return <><div className="type-grid">{types.map((name,i)=><button className={`type-card type-${i} ${type===i?'selected':''}`} key={name} onClick={()=>setType(i)} aria-pressed={type===i}><small>TYPE {String.fromCharCode(65+i)}</small><h3>{name}</h3><p>{['방문과 소비가 활발한 지역으로 관광 품질 향상과 혼잡 관리가 핵심입니다.','풍부한 관광자원을 실제 방문과 소비로 연결하는 전략이 필요합니다.','방문 수요에 비해 숙박과 체류 기반을 보완할 여지가 큰 지역입니다.','생활권 자원 발굴과 접근성 개선을 통해 관광 기반을 만들 수 있습니다.'][i]}</p><span>유형 상세보기</span></button>)}</div><div className="grid two"><Card title="부산 관광지역 유형 지도" subtitle="유형별 색상으로 지역의 특성을 살펴보세요."><BusanMap selectedRegion={p.region} onSelect={p.onRegion} regionColors={typeRegionColors} /></Card><Card title="관광지역 군집 분포"><Scatter {...p}/></Card></div><Card title={`유형 ${String.fromCharCode(65+type)} · ${types[type]}`}><div className="grid two"><div><h2>비슷한 특성, 함께 찾는 방향</h2><p>지역의 강점과 부족한 기반을 함께 살펴보세요.</p><div className="chips">{regions.filter((_,i)=>i%4===type).map(r=><button onClick={()=>p.onRegion(r)} key={r}>{r}</button>)}</div></div><table><thead><tr><th>지표</th><th>유형 평균</th><th>부산 평균 대비</th></tr></thead><tbody>{['방문자','관광소비','관광자원','음식점','숙박','교통'].map((r,i)=><tr key={r}><td>{r}</td><td>{i===2?'높음':'낮음'}</td><td>{[40,33,126,33,36,95][i]}%</td></tr>)}</tbody></table></div></Card></>}
+import { useOutletContext } from 'react-router-dom';
+import ClusterAnalysis from '../components/ClusterAnalysis';
+import ClusterTypeCards from '../components/ClusterTypeCards';
+import useTourismClusters from '../hooks/useTourismClusters';
+
+export default function Types() {
+  const p = useOutletContext();
+  const result = useTourismClusters(p.year, 5, p.year, p.visitor);
+  return <>
+    <ClusterAnalysis year={p.year} visitor={p.visitor} chartHeight={340} showMap region={p.region} onRegion={p.onRegion} result={result}/>
+    <ClusterTypeCards result={result} visitor={p.visitor}/>
+  </>;
+}

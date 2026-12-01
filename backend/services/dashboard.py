@@ -43,7 +43,7 @@ def _metrics(facts, months, district_count, visitor_type):
 def _metadata(start_ym, end_ym, sgg_cd, visitor_type):
     return {
         "filters": dict(start_ym=start_ym, end_ym=end_ym, sgg_cd=sgg_cd, visitor_type=visitor_type),
-        "units": {"visitor_count": "명(월별 누적, 순방문자 아님)", "spend_amt": "원자료 단위", "transport_use_count": "이용 인원", "facilities": "개소"},
+        "units": {"visitor_count": "명(월별 누적, 순방문자 아님)", "spend_amt": "천원", "transport_use_count": "이용 인원", "facilities": "개소"},
         "spend_scope": "전체(방문자 유형 필터 미적용)",
         "facility_scope": "현재 시설 스냅샷(연도별 이력 아님)",
     }

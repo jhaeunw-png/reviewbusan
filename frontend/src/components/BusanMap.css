@@ -1,12 +1,14 @@
-.busan-map { width: 100%; margin: 8px auto 0; }
-.busan-map > svg { display: block; width: 100%; height: auto; max-height: 440px; overflow: visible; }
+.busan-map { position: relative; width: 100%; margin: 0 auto; }
+.busan-map-tooltip { position: absolute; z-index: 10; width: 240px; max-width: 100%; box-sizing: border-box; padding: 10px 12px; border: 1px solid #dce4f5; border-radius: 8px; background: #fff; box-shadow: 0 4px 16px #253f7220; color: #264878; font-size: 12px; line-height: 1.7; overflow-wrap: anywhere; pointer-events: none; }
+.busan-map > svg { display: block; width: 94%; height: auto; max-height: 410px; margin: 0 auto; overflow: visible; }
 .busan-map-district { stroke-linejoin: round; transition: fill .15s, filter .15s; }
 .busan-map-district[role="button"] { cursor: pointer; }
 .busan-map-district[role="button"]:hover { filter: brightness(.94); }
 .busan-map-district:focus-visible { outline: none; stroke: #28459b; stroke-width: 3px; }
 .busan-map-label { pointer-events: none; font-size: 24px; font-weight: 550; letter-spacing: -.04em; paint-order: stroke; stroke: #ffffffc9; stroke-width: 4px; stroke-linejoin: round; }
-.busan-map-legend { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 10px; margin: 16px 0 4px; font-size: 11px; line-height: 1.5; color: #8c9fbe; }
+.busan-map-legend { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 10px; margin: 2px 0 0; font-size: 11px; line-height: 1.5; color: #8c9fbe; }
 .busan-map-legend-label { display: inline-flex; align-items: center; gap: 6px; }
 .busan-map-legend-label i { width: 7px; height: 7px; border-radius: 2px; }
 .busan-map-legend-scale { flex: 0 0 84px; height: 6px; border-radius: 99px; }
 @media (prefers-reduced-motion: reduce) { .busan-map-district { transition: none; } }
+.busan-map-tooltip-rich { position: fixed; width: 300px; max-width: calc(100vw - 24px); max-height: calc(100vh - 24px); z-index: 100; overflow: hidden; }

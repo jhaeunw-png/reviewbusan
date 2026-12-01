@@ -8,6 +8,9 @@ python main.py
 환경변수는 실행 위치와 관계없이 `backend/.env`에서 읽습니다.
 Swagger 문서는 `http://localhost:8000/docs`에 있습니다.
 
+군집 분석 의존성은 `pip install -r requirements-clustering.txt`로 설치합니다.
+분석 지표·축 산식·API 사용법은 [CLUSTERING.md](CLUSTERING.md)에 정리했습니다.
+
 기존과 같이 `routes → controllers → services → repositories`의 함수 구조를 사용합니다.
 DB 조회는 기존 SQLAlchemy 연결 풀과 `text()`에 바인딩한 SQL을 사용합니다.
 ORM·모델 클래스·AI 호출은 사용하지 않습니다. 정상·서비스 오류 응답은 `JSONResponse`입니다.
@@ -26,6 +29,7 @@ ORM·모델 클래스·AI 호출은 사용하지 않습니다. 정상·서비스
 | `tourism.py` | 관심 콘텐츠·내비게이션 검색 |
 | `stay_metrics.py` | 체류시간·숙박방문 비율 |
 | `dashboard.py` | 화면 집계·추이·순위·구군 비교 |
+| `clusters.py` | 방문자 유형별 방문 수와 공통 지표 10개 표준화·K-means 군집·PCA 좌표 |
 
 시설 수 SQL은 `repositories/facilities.py`, 수집 기간 SQL은 `repositories/periods.py`에 둡니다.
 공통 SQL 실행은 `repositories/query.py`, 기간 응답 구성은 `services/responses.py`,
@@ -88,7 +92,7 @@ ORM·모델 클래스·AI 호출은 사용하지 않습니다. 정상·서비스
   동일한 방문자 분류가 없어 해당 필터를 적용하지 않습니다. 응답의 `spend_scope`에 표시합니다.
 - 소비 합계는 업종명 '전체' 행만 합산합니다. 업종별 구성에는 '전체'를 제외해 이중 합산을 막습니다.
   업종별 소비와 국적별 소비는 서로 다른 원천이므로 합쳐서 재집계하지 않습니다.
-- 금액은 저장된 원자료 단위를 그대로 반환합니다. 원·천원·억원으로 임의 변환하지 않습니다.
+- 관광소비 금액은 저장된 천원 단위로 반환합니다. 프런트엔드에서 원은 ×1,000, 만원은 ÷10, 억원은 ÷100,000으로 표시합니다.
 - `tourism_resource_count`는 `tourism_places`의 관광지 POI 수입니다.
   음식점·숙박은 현재 `영업/정상`인 시설의 고유 관리번호 수이며, 관리번호가 비어 있으면 원본 행을 셉니다.
   시설 테이블은 현재 스냅샷이므로 연도 필터로 과거 시설 수를 재구성하지 않습니다.

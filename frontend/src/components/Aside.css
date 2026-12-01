@@ -64,8 +64,11 @@
   flex-direction: column;
   overflow-y: auto;
   overflow-x: hidden;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
   padding: 20px 14px 16px;
 }
+.aside-content::-webkit-scrollbar { display: none; }
 .aside nav { display: grid; gap: 8px; flex-shrink: 0; }
 .aside nav a {
   display: flex;

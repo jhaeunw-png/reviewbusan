@@ -4,7 +4,7 @@ from fastapi import APIRouter, FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from routes import (
-    dashboard, nationalities, sidos, sigungu, spending,
+    clusters, dashboard, nationalities, sidos, sigungu, spending,
     stay_metrics, tourism, tourism_categories, visitors,
 )
 from controllers.health import get_health
@@ -17,7 +17,11 @@ app = FastAPI(
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:3000", "http://localhost:5173"],
+    allow_origins=[
+        "http://localhost:3000",
+        "http://localhost:5173",
+        "http://172.30.1.140:5173",
+    ],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -33,6 +37,7 @@ api_router.include_router(visitors.router)
 api_router.include_router(spending.router)
 api_router.include_router(tourism.router)
 api_router.include_router(stay_metrics.router)
+api_router.include_router(clusters.router)
 api_router.add_api_route(
     "/health", get_health, methods=["GET"], tags=["상태 확인"],
     summary="데이터베이스 연결 확인",

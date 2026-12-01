@@ -1,4 +1,18 @@
 import RegionComparison from '../components/RegionComparison'
-import { useOutletContext, Link } from 'react-router-dom'
-import { Card, Stats, Bars, Trend, AiSummary, notice } from '../components/Dashboard'
-export default function Diagnosis(){const p=useOutletContext();return <><div className="chips section-links"><a href="#current">01 현재 상태·취약요인</a><a href="#growth">02 성장 전망 AI</a><a href="#summary">03 AI 지역 요약</a></div><h2 id="current" className="section-title">현재 상태와 주요 진단</h2><Stats items={[["현재 관광 활성도","낮음","29 / 100점"],["성장 잠재력","높음","92 / 100점"],["관광 유형","관광자원 우수·유입 부족형","지역 유형별 특성"],["부산 내 방문자 순위","14위","16개 구·군 중"]]}/><div className="grid two"><Card title={`${p.region} vs 부산 평균`}><RegionComparison {...p}/></Card><Card title="지역의 강점과 개선 과제"><div className="soft-box teal"><h3>관광자원 우수·유입 부족형</h3><p>풍부한 관광자원을 실제 방문과 소비로 연결하는 전략이 필요합니다.</p></div><Bars {...p} weak/>{notice}<Link to="/policy">이 지역의 정책 방향 살펴보기</Link></Card></div><h2 id="growth" className="section-title">성장 전망 AI</h2><div className="banner purple">미래를 하나의 숫자보다, 가능성의 범위로 <b>시나리오 미리보기</b></div><Stats items={[["예상 방문자 증감률","+8.2%","기준 시나리오"],["예상 관광소비 증감률","+5.7%","2026년"],["성장 전망","상승","가정에 따른 시나리오"],["전망 범위","4.5–11.9%",""]]}/><Trend {...p} forecast/><div className="grid two"><Card title="시나리오별 성장률 비교"><div className="mini-grid">{['낮음 +4.5%','기준 +8.2%','높음 +11.9%'].map(t=><div className="soft-box" key={t}>{t}</div>)}</div>{notice}</Card><Card title="성장 요인 검토"><ul className="detail-list"><li>관광자원 활용 <span>성장 기회</span></li><li>방문과 지역 상권 연결 <span>소비 전환</span></li><li>숙박·체류 기반 <span>보완 검토</span></li></ul></Card></div><h2 id="summary" className="section-title">AI 지역 요약</h2><AiSummary {...p}/></>}
+import OverviewStats from '../components/OverviewStats'
+import VisitGrowthForecast from '../components/VisitGrowthForecast'
+import VisitorComposition from '../components/VisitorComposition'
+import { useOutletContext } from 'react-router-dom'
+import { Card, Bars } from '../components/Dashboard'
+export default function Diagnosis() {
+  const p = useOutletContext();
+  return <>
+    <OverviewStats year={p.year} sggCd={p.sggCd} visitor={p.visitor} />
+    <div className="diagnosis-insight-grid">
+      <Card title={`${p.region} vs 부산 평균`}><RegionComparison {...p}/></Card>
+      <Card title="지역의 개선 과제"><Bars {...p} weak/></Card>
+      <VisitorComposition year={p.year} sggCd={p.sggCd}/>
+    </div>
+    <VisitGrowthForecast region={p.region} year={p.year} sggCd={p.sggCd}/>
+  </>;
+}

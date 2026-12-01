@@ -1,3 +1,6 @@
+import ImprovementPriorities from './ImprovementPriorities';
+import RegionComparison from './RegionComparison';
+import TourismScatter from './TourismScatter';
 import { useState } from "react";
 export const regions = [
   "강서구",
@@ -50,115 +53,11 @@ export function Stats({ items }) {
     </div>
   );
 }
-export function Bars({ region, weak = false }) {
-  return (
-    <div className={`bars ${weak ? "weak" : ""}`}>
-      <div className="legend">
-        ■ {region} {!weak && <span>■ 부산 평균</span>}
-      </div>
-      {(weak
-        ? ["관광소비", "음식점", "숙박", "방문자"]
-        : ["방문자", "관광소비", "관광자원", "음식점", "숙박", "교통"]
-      ).map((label, i) => (
-        <div className="bar-row" key={label}>
-          <span>{label}</span>
-          <div>
-            <div className="track">
-              <i
-                style={{
-                  width: `${(weak ? [70, 70, 68, 61] : [40, 40, 94, 34, 32, 84])[i]}%`,
-                }}
-              />
-            </div>
-            {!weak && (
-              <div className="track average">
-                <i style={{ width: `${[92, 92, 70, 92, 92, 86][i]}%` }} />
-              </div>
-            )}
-          </div>
-          <small>
-            {
-              (weak
-                ? ["-70%", "-70%", "-68%", "-61%"]
-                : ["-61%", "-70%", "+34%", "-70%", "-68%", "-2%"])[i]
-            }
-          </small>
-        </div>
-      ))}
-    </div>
-  );
+export function Bars({ weak = false, ...props }) {
+  return weak ? <ImprovementPriorities {...props} /> : <RegionComparison {...props} />;
 }
-export function Scatter({ onRegion }) {
-  return (
-    <svg
-      className="scatter"
-      viewBox="0 0 440 330"
-      aria-label="관광 활성도와 성장 잠재력 분포"
-    >
-      <rect x="45" y="25" width="170" height="130" fill="#fff3e8" />
-      <rect x="215" y="25" width="170" height="130" fill="#f0f2ff" />
-      {[25, 90, 155, 220, 285].map((y, i) => (
-        <g key={y}>
-          <path d={`M45 ${y}H385`} stroke="#d8e1f5" strokeDasharray="4 4" />
-          <text x="32" y={y + 4} fontSize="10" textAnchor="end" fill="#8796b3">
-            {100 - i * 25}
-          </text>
-        </g>
-      ))}
-      <path
-        d="M45 25V285H385M215 25V285"
-        stroke="#d8e1f5"
-        fill="none"
-        strokeDasharray="4 4"
-      />
-      <text x="55" y="44" fontSize="11" fill="#d68b54">
-        우선 활성화 영역
-      </text>
-      <text x="280" y="44" fontSize="11" fill="#7583b5">
-        관광 선도 영역
-      </text>
-      {regions.map((r, i) => {
-        const x = 92 + ((i * 47) % 270),
-          y = 70 + ((i * 31) % 100);
-        return (
-          <g
-            key={r}
-            role="button"
-            tabIndex="0"
-            aria-label={`${r} 선택`}
-            onClick={() => onRegion(r)}
-            onKeyDown={(e) => {
-              if (e.key === "Enter") onRegion(r);
-            }}
-          >
-            <circle
-              cx={x}
-              cy={y}
-              r={r === "영도구" ? 8 : 5}
-              fill={i % 3 === 0 ? "#efa263" : "#9099db"}
-              stroke="white"
-              strokeWidth="2"
-            />
-            <text x={x + 8} y={y + 3} fontSize="9" fill="#7485a5">
-              {r}
-            </text>
-          </g>
-        );
-      })}
-      <text x="150" y="320" fontSize="12" fill="#7887a7">
-        현재 관광 활성도 →
-      </text>
-      <text
-        x="15"
-        y="195"
-        transform="rotate(-90 15 195)"
-        fontSize="12"
-        fill="#7887a7"
-      >
-        성장 잠재력 →
-      </text>
-    </svg>
-  );
+export function Scatter(props) {
+  return <TourismScatter {...props} />;
 }
 export function Ranking({ onRegion, candidate = false }) {
   return (
@@ -186,7 +85,7 @@ export function Trend({ forecast = false, year, region, visitor }) {
   return (
     <Card
       title={forecast ? `${region} 관광 성장 전망` : `2021–2025 방문·소비 추이`}
-      subtitle={`${region} · ${visitor} · 조회 연도 ${year}`}
+      subtitle={`${region} · ${visitor} · ${year === 'all' ? '전체 기간' : '조회 연도 ' + year}`}
       action={
         <div className="segmented">
           {["방문자", "관광소비"].map((m) => (

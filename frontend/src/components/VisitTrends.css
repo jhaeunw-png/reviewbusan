@@ -1,0 +1,13 @@
+.visit-trend-chart { position: relative; padding-top: 12px; }
+.visit-trend-chart { min-width: 0; min-height: 300px; }
+.visit-trend-chart .js-plotly-plot { max-width: 100%; }
+.visit-trend-unit { position: absolute; top: 18px; left: 70px; z-index: 1; color: #8b9dbd; font-size: 12px; pointer-events: none; }
+.visit-trend-axis { fill: #8b9dbd; font-size: 12px; }
+.visit-trend-grid { fill: none; stroke: #dce4f5; stroke-dasharray: 5 5; }
+.visit-trend-message { min-height: 260px; display: flex; align-items: center; justify-content: center; gap: 12px; font-size: 13px; color: #8b9bb7; }
+.visit-trend-message button { padding: 5px 10px; border: 1px solid #dee5f8; border-radius: 6px; background: white; font-size: 12px; }
+.visit-trend-accessible { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width: 760px) { .visit-trend-chart { min-height: 260px; } }
+.visit-trend-controls { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 8px; }
+.visit-trend-body > .loading-indicator-chart,
+.visit-trend-body > .visit-trend-message { min-height: var(--trend-height, 300px); }

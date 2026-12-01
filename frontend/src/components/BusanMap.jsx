@@ -1,3 +1,4 @@
+import { useRef, useState } from 'react';
 import districts from '../data/busanDistricts.json';
 import './BusanMap.css';
 
@@ -19,6 +20,8 @@ export default function BusanMap({
   selectedRegion,
   onSelect,
   regionColors = {},
+  regionDescriptions = {},
+  regionTooltips = {},
   defaultColor = '#c9d6ff',
   selectedColor,
   selectedBorderColor = '#344f9c',
@@ -26,17 +29,33 @@ export default function BusanMap({
   showLabels = true,
   legend,
   className = '',
+  viewBox = '-18 -18 836 793',
 }) {
+  const container = useRef(null);
+  const [hovered, setHovered] = useState(null);
+  const showTooltip = (event, code, name) => {
+    const bounds = container.current.getBoundingClientRect();
+    const target = event.currentTarget.getBoundingClientRect();
+    const clientX = event.clientX ?? target.left + target.width / 2;
+    const clientY = event.clientY ?? target.top + target.height / 2;
+    const rich = Boolean(regionTooltips[code] ?? regionTooltips[name]);
+    setHovered({ code, name,
+      rich,
+      x: rich ? Math.max(12, Math.min(clientX + 12, window.innerWidth - 312)) : Math.max(0, Math.min(clientX - bounds.left + 12, bounds.width - 240)),
+      y: rich ? Math.max(12, Math.min(clientY + 14, window.innerHeight - 330)) : Math.max(0, Math.min(clientY - bounds.top + 14, bounds.height - 74)),
+    });
+  };
   const isSelected = ({ name, code }) => selectedRegion === name || selectedRegion === code;
   const orderedDistricts = [...districts].sort((a, b) => Number(isSelected(a)) - Number(isSelected(b)));
 
   return (
-    <div className={`busan-map ${className}`}>
-      <svg viewBox="-18 -18 836 793" role="group" aria-label="부산광역시 16개 구·군 지도">
+    <div ref={container} className={`busan-map ${className}`} onMouseLeave={() => setHovered(null)}>
+      <svg viewBox={viewBox}>
         {orderedDistricts.map((district) => {
           const { name, code, path } = district;
           const selected = isSelected(district);
           const color = regionColors[code] ?? regionColors[name] ?? defaultColor;
+          const description = regionDescriptions[code] ?? regionDescriptions[name] ?? name;
 
           return (
             <path
@@ -50,9 +69,14 @@ export default function BusanMap({
               vectorEffect="non-scaling-stroke"
               role={onSelect ? 'button' : undefined}
               tabIndex={onSelect ? 0 : undefined}
-              aria-label={`${name} 선택`}
+              aria-label={`${description}${onSelect ? ' 선택' : ''}`}
               aria-pressed={onSelect ? selected : undefined}
               onClick={() => onSelect?.(name, code)}
+              onMouseEnter={event => showTooltip(event, code, name)}
+              onMouseMove={event => showTooltip(event, code, name)}
+              onMouseLeave={() => setHovered(null)}
+              onFocus={event => showTooltip(event, code, name)}
+              onBlur={() => setHovered(null)}
               onKeyDown={(event) => {
                 if (onSelect && (event.key === 'Enter' || event.key === ' ')) {
                   event.preventDefault();
@@ -60,7 +84,6 @@ export default function BusanMap({
                 }
               }}
             >
-              <title>{name}</title>
             </path>
           );
         })}
@@ -73,6 +96,9 @@ export default function BusanMap({
           );
         })}
       </svg>
+      {hovered && <div className={`busan-map-tooltip${hovered.rich ? ' busan-map-tooltip-rich' : ''}`} role="tooltip" style={{ left: hovered.x, top: hovered.y }}>
+        {regionTooltips[hovered.code] ?? regionTooltips[hovered.name] ?? regionDescriptions[hovered.code] ?? regionDescriptions[hovered.name] ?? hovered.name}
+      </div>}
       {legend && (
         <div className="busan-map-legend" aria-label={`${legend.lowLabel}부터 ${legend.highLabel}까지 색상 범례`}>
           <span className="busan-map-legend-label">

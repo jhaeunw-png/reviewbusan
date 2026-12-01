@@ -8,9 +8,9 @@
 .kpi-icon svg { display: block; width: 36px; height: 36px; }
 .kpi-content { display: grid; grid-template-rows: 20px 38px; gap: 5px; min-width: 0; }
 .kpi-content h2 { margin: 0; font-size: 13px; line-height: 20px; font-weight: 600; color: #8192b2; }
-.kpi-value { display: flex; align-items: baseline; align-self: center; gap: 4px; color: #293e70; white-space: nowrap; }
-.kpi-value strong { font-size: 30px; line-height: 1.2; font-weight: 700; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
-.kpi-value > span { font-size: 12px; font-weight: 600; white-space: nowrap; }
+.kpi-value { display: flex; width: 100%; min-width: 0; max-width: 100%; justify-self: stretch; align-items: baseline; align-self: center; gap: 4px; color: #293e70; white-space: nowrap; }
+.kpi-value strong { flex: 0 0 auto; font-size: 30px; line-height: 1.2; font-weight: 700; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+.kpi-value > span { flex: 0 0 auto; font-size: 12px; font-weight: 600; white-space: nowrap; }
 .kpi-note { position: relative; z-index: 1; display: flex; align-items: baseline; gap: 6px; min-height: 22px; font-size: 13px; line-height: 22px; white-space: nowrap; }
 .kpi-change { white-space: nowrap; color: #8b9bb7; }
 .kpi-change.up { color: #f58b76; }

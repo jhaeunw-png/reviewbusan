@@ -51,7 +51,7 @@ tasks = (
 error_dates = []
 for collect_date, station_id in tqdm(tasks, total=total):
     try:
-        # collect_date = pd.to_datetime("2018-01-01")
+        # collect_date = pd.to_datetime("2025-01-01")
         start_date = collect_date.strftime("%Y%m")
         # end_date = (
         #     collect_date + pd.DateOffset(months=1)

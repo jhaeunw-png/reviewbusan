@@ -1,0 +1,4 @@
+.overview-map { position: relative; min-width: 0; }
+.overview-map-loading { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; }
+.overview-map-error { display: flex; align-items: center; justify-content: center; gap: 8px; padding-top: 10px; color: #8b9dbd; font-size: 12px; }
+.overview-map-error button { border: 1px solid #dee5f8; background: #fff; border-radius: 6px; padding: 5px 10px; }

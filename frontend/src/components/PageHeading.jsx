@@ -1,6 +1,6 @@
 import { regions } from './Dashboard';
 
-export default function PageHeading({ title, description, year, setYear, years, yearsLoading, yearsError, region, setRegion, visitor, setVisitor }) {
+export default function PageHeading({ title, description, year, setYear, years, yearsLoading, yearsError, region, setRegion, visitor, setVisitor, showRegion = true, showYear = true }) {
   return (
 <div className="page-heading">
             <div>
@@ -9,20 +9,26 @@ export default function PageHeading({ title, description, year, setYear, years, 
               <p>{description}</p>
             </div>
             <div className="filters">
-              <label>
+              {showRegion && <label>
+                구·군
+                <select value={region} onChange={event => setRegion(event.target.value)}>
+                  {regions.map(value => <option key={value}>{value}</option>)}
+                </select>
+              </label>}
+              {showYear && <label>
                 기준 연도
                 <select value={year} onChange={e => setYear(e.target.value)} disabled={!years.length}>
                   {!years.length && <option value="">{yearsLoading ? '불러오는 중' : yearsError ? '조회 실패' : '데이터 없음'}</option>}
+                  {years.length > 0 && <option value="all">전체</option>}
                   {years.map(value => <option key={value} value={value}>{value}</option>)}
                 </select>
-              </label>
+              </label>}
               {[
-                ["구·군", region, setRegion, ["부산 전체", ...regions]],
                 [
                   "방문자 유형",
                   visitor,
                   setVisitor,
-                  ["전체", "내국인", "외국인"],
+                  ["전체", "내국인", "외지인", "외국인"],
                 ],
               ].map(([label, value, setter, options]) => (
                 <label key={label}>
