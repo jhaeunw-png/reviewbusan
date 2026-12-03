@@ -1,12 +1,10 @@
 import { lazy, Suspense } from 'react';
 import LoadingIndicator from './LoadingIndicator';
-import useTourismClusters from '../hooks/useTourismClusters';
 import './TourismScatter.css';
 
 const TourismScatterChart = lazy(() => import('./TourismScatterChart'));
 
-export default function TourismScatter({ year, startYear = year, visitor = '전체' }) {
-  const result = useTourismClusters(year, 5, startYear, visitor);
+export default function TourismScatter({ year, clusterResult: result }) {
   return <TourismScatterView year={year} result={result} />;
 }
 

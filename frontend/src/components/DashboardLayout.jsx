@@ -5,7 +5,9 @@ import Footer from './Footer';
 import PageHeading from './PageHeading';
 import { pageMetadata } from '../config/navigation';
 import useAvailableYears from '../hooks/useAvailableYears';
+import useTourismClusters from '../hooks/useTourismClusters';
 import districts from '../data/busanDistricts.json';
+import './DashboardLayout.css';
 
 export default function DashboardLayout() {
   const { pathname } = useLocation();
@@ -19,6 +21,11 @@ export default function DashboardLayout() {
   const { year, setYear, years, loading: yearsLoading, error: yearsError } = useAvailableYears();
   const [region, setRegion] = useState('영도구');
   const [visitor, setVisitor] = useState('전체');
+  const [candidateYear, setCandidateYear] = useState('');
+  const latestYear = years.length ? String(Math.max(...years.map(Number))) : '';
+  const activeYear = page === 'candidates' ? (years.includes(candidateYear) ? candidateYear : latestYear) : year;
+  const activeVisitor = page === 'candidates' ? '전체' : visitor;
+  const clusterResult = useTourismClusters(activeYear, 5, activeYear, activeVisitor);
   const selected = region;
   const sggCd = districts.find(district => district.name === region)?.code;
 
@@ -31,14 +38,15 @@ export default function DashboardLayout() {
           <PageHeading
             {...pageMetadata[page]}
             title={page === 'diagnosis' ? `지역별 상세 진단(${selected})` : pageMetadata[page]?.title}
-            year={year} setYear={setYear}
+            year={activeYear} setYear={page === 'candidates' ? setCandidateYear : setYear}
             years={years} yearsLoading={yearsLoading} yearsError={yearsError}
             region={region} setRegion={setRegion}
             showRegion={!['home', 'types', 'candidates'].includes(page)}
             showYear={page !== 'policy'}
-            visitor={visitor} setVisitor={setVisitor}
+            showAllYears={page !== 'candidates'} showVisitor={page !== 'candidates'}
+            visitor={activeVisitor} setVisitor={setVisitor}
           />
-          <Outlet context={{ region: selected, sggCd, year, availableYears: years, visitor, onRegion: setRegion }} />
+          <Outlet context={{ region: selected, sggCd, year: activeYear, availableYears: years, visitor: activeVisitor, onRegion: setRegion, clusterResult }} />
         </main>
         <Footer />
       </div>

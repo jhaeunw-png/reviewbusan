@@ -3,7 +3,6 @@ export const menus = [
   ["diagnosis", "지역별 상세진단"],
   ["types", "지역 유형화"],
   ["candidates", "활성화 후보지역"],
-  ["policy", "정책분석"],
 ];
 
 export const pageMetadata = {
@@ -21,7 +20,7 @@ export const pageMetadata = {
   },
   "candidates": {
     "title": "활성화 후보지역",
-    "description": "현재 성과와 성장 잠재력을 함께 보고, 우선 지원 지역을 탐색합니다."
+    "description": "군집 특성과 관광 수요·체류 지표를 함께 살펴 활성화 후보지역을 탐색합니다."
   },
   "policy": {
     "title": "정책분석",

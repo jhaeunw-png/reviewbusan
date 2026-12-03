@@ -1,0 +1,36 @@
+.region-diagnosis-assistant { display: flex; flex-direction: column; min-height: 300px; margin: 18px 0; }
+.region-assistant-heading { display: flex; align-items: center; padding-bottom: 12px; border-bottom: 1px solid #edf1fa; }
+.region-assistant-heading h3 { color: #253f72; margin: 0; }
+.region-assistant-body { display: flex; flex-direction: column; justify-content: flex-start; flex: 1; min-height: 140px; max-height: 440px; overflow-y: auto; overscroll-behavior-y: contain; padding: 14px 8px 14px 0; gap: 14px; scrollbar-width: thin; scrollbar-color: #cbd5ed transparent; }
+.region-assistant-body > * { flex-shrink: 0; }
+.region-assistant-answer { white-space: pre-wrap; overflow-wrap: anywhere; padding: 14px 16px; border-radius: 10px; background: #f7f9fd; color: #536d96; font-size: 13px; line-height: 1.8; }
+.region-assistant-answer h4 { margin: 24px 0 10px; padding: 5px 10px; border-left: 3px solid #9294e6; border-radius: 0 5px 5px 0; background: linear-gradient(90deg, #eeeffb, transparent 85%); color: #304a7c; font-size: 14px; font-weight: 700; line-height: 1.6; letter-spacing: -.2px; }
+.region-assistant-answer h4:first-child { margin-top: 0; }
+.region-assistant-answer p { margin: 0 0 10px; }
+.region-assistant-answer > :last-child { margin-bottom: 0; }
+.region-assistant-error { color: #9b7180; font-size: 12px; }
+.region-assistant-error button { margin-left: 10px; padding: 5px 9px; border: 1px solid #dce4f5; border-radius: 6px; background: white; color: #637a9f; font-size: 12px; }
+.region-assistant-evidence { font-size: 11px; color: #8b9dbd; }
+.region-assistant-evidence pre { overflow: auto; white-space: pre-wrap; padding: 10px; background: #f7f9ff; border-radius: 6px; }
+.region-assistant-suggestions button:disabled { opacity: .5; cursor: default; }
+.region-assistant-question { align-self: flex-end; max-width: 80%; padding: 10px 14px; border-radius: 12px 12px 3px 12px; background: #eef1ff; color: #566f9d; font-size: 13px; line-height: 1.7; overflow-wrap: anywhere; }
+.region-assistant-toolbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin: 2px 0 10px; }
+.region-assistant-suggestions { display: flex; flex-wrap: wrap; gap: 7px; }
+.region-assistant-reset { margin-left: auto; padding: 6px 11px; border: 1px solid #e1e5ff; border-radius: 7px; background: #f2f4ff; color: #707bc5; font-size: 11px; cursor: pointer; }
+.region-assistant-reset:hover:not(:disabled) { background: #e8ecff; color: #5f6bd3; }
+.region-assistant-reset:disabled { opacity: .5; cursor: default; }
+.region-assistant-suggestions button { border: 1px solid #e1e5ff; border-radius: 16px; padding: 6px 12px; background: #f2f4ff; color: #707bc5; font-size: 11px; cursor: pointer; }
+.region-assistant-suggestions button:hover:not(:disabled) { background: #e8ecff; color: #5f6bd3; }
+.region-assistant-form { display: flex; gap: 10px; align-items: center; padding: 7px 8px 7px 14px; border: 1px solid #c8d3ed; border-radius: 10px; background: #fff; }
+.region-assistant-form:focus-within { border-color: #9ca8fa; box-shadow: 0 0 0 3px #8591f210; }
+.region-assistant-form input { min-width: 0; flex: 1; width: 100%; padding: 5px 0; border: 0; outline: none; background: transparent; color: #36517f; font-size: 13px; }
+.region-assistant-form input::placeholder { color: #7d8fae; }
+.region-assistant-form button { flex-shrink: 0; display: flex; align-items: center; gap: 8px; padding: 8px 13px; border: 1px solid #dce1ff; border-radius: 7px; background: #eef1ff; color: #6673d3; font-size: 12px; font-weight: 600; cursor: pointer; transition: background .15s, border-color .15s; }
+.region-assistant-form button:hover:not(:disabled) { background: #e2e7ff; border-color: #c8d0fa; }
+.region-assistant-form button:disabled { background: #f4f5fb; border-color: #e7eaf4; color: #95a1bc; cursor: default; }
+.region-assistant-input-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+@media (max-width: 760px) {
+  .region-diagnosis-assistant { min-height: 300px; }
+  .region-assistant-form { gap: 6px; padding-left: 10px; }
+  .region-assistant-form button { padding: 8px 10px; }
+}

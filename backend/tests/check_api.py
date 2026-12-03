@@ -34,13 +34,17 @@ def check_validation():
 def check_missing_data():
     facts = {
         "visitors": [{"observed_total": 120, "observed_count": 2}],
-        "spending": [{"observed_total": 0, "observed_count": 1}],
+        "spending": [{"observed_total": 0, "observed_count": 3}],
         "transport": [],
     }
     result = dashboard._metrics(facts, ["2025-01"], 1, "전체")
     assert result["visitor_count"] is None  # One visitor type is not collected.
     assert result["coverage"]["visitors"]["observed_total"] == 120
     assert result["spend_amt"] == 0  # Collected zero is not missing data.
+    facts['spending'][0]['observed_count'] = 2
+    assert dashboard._metrics(facts, ['2025-01'], 1, '전체')['spend_amt'] is None
+    assert dashboard._metrics(facts, ['2025-01'], 1, '내국인')['spend_amt'] == 0
+    facts['spending'][0]['observed_count'] = 3
     assert result["transport_use_count"] is None
     facts["visitors"][0]["observed_count"] = 3
     assert dashboard._metrics(facts, ["2025-01"], 1, "전체")["visitor_count"] == 120
@@ -145,7 +149,14 @@ def check_live():
             WHERE a.base_ym BETWEEN :start_ym AND :end_ym
               AND c.industry_nm = '전체' AND s.sido_cd = '26'
         """), params).scalar_one()
-    assert summary["spend_amt"] == expected_spend  # No total + category double counting.
+        domestic_spend = connection.execute(text("""
+            SELECT SUM(a.spend_amt) FROM domestic_tourism_category_amounts a
+            JOIN tourism_categories c ON c.industry_id = a.industry_id
+            JOIN sigungu s ON s.sgg_cd = CONVERT(a.sgg_cd USING utf8mb4) COLLATE utf8mb4_unicode_ci
+            WHERE a.base_ym BETWEEN :start_ym AND :end_ym
+              AND c.industry_nm = '전체' AND s.sido_cd = '26'
+        """), params).scalar_one()
+    assert summary["spend_amt"] == expected_spend + domestic_spend  # Each source's total category only.
     missing = client.get("/api/dashboard/trends", params={"start_ym": "2099-01", "end_ym": "2099-03"}).json()
     assert len(missing["points"]) == 3
     assert all(point["visitor_count"] is None and point["spend_amt"] is None for point in missing["points"])

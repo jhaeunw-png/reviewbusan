@@ -7,10 +7,13 @@
 .visitor-composition-label { fill: #8b9dbd; font-size: 11px; }
 .visitor-composition-value { fill: #293e70; font-size: 25px; font-weight: 700; }
 .visitor-composition-count { fill: #7c91b8; font-size: 10px; }
+.visitor-composition-total { fill: #293e70; font-size: 17px; font-weight: 700; }
 .visitor-composition-legend { display: flex; justify-content: center; gap: 22px; font-size: 11px; color: #8192b2; }
 .visitor-composition-legend > div { display: grid; gap: 5px; }
 .visitor-composition-legend span { display: flex; align-items: center; gap: 5px; }
 .visitor-composition-legend i { width: 7px; height: 7px; border-radius: 50%; }
 .visitor-composition-legend strong { color: #637a9f; font-size: 12px; font-weight: 600; }
 .visitor-composition-loading, .visitor-composition-empty { min-height: 245px; display: grid; place-items: center; color: #8b9dbd; font-size: 12px; }
+.visitor-composition-empty[role="alert"] { align-content: center; gap: 12px; text-align: center; }
+.visitor-composition-empty button { padding: 5px 10px; border: 1px solid #d6dfff; border-radius: 5px; background: white; color: #7c91b8; cursor: pointer; }
 @media (max-width: 1200px) and (min-width: 761px) { .diagnosis-composition-panel { grid-column: 1 / -1; } }

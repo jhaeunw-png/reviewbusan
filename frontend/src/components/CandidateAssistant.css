@@ -1,0 +1,67 @@
+.candidate-assistant { margin-top: 18px; padding: 20px; }
+.candidate-assistant-header { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px; }
+.candidate-assistant-header h3 { margin: 0; color: #253f72; }
+.candidate-assistant-header > span { color: #8b9ab6; font-size: 11px; }
+.candidate-assistant-layout { display: grid; grid-template-columns: 215px minmax(0, 1fr); border-top: 1px solid #edf0fa; }
+.candidate-assistant-menu { display: flex; flex-direction: column; gap: 8px; padding: 18px 16px 0 0; border-right: 1px solid #edf0fa; }
+.candidate-assistant-menu > button { display: block; padding: 12px 14px; text-align: left; border: 1px solid transparent; border-radius: 7px; background: transparent; color: #8395b4; font: inherit; cursor: pointer; }
+.candidate-assistant-menu > button[aria-pressed=true] { color: #7379cf; background: #f0f1ff; border-color: #e6e8fd; }
+.candidate-assistant-menu > button:hover { background: #f6f7ff; }
+.candidate-assistant svg { width: 20px; height: 20px; flex-shrink: 0; }
+.candidate-assistant-menu strong { display: block; font-size: 13px; font-weight: 600; }
+.candidate-assistant-menu small { display: block; margin-top: 5px; font-size: 10px; line-height: 1.7; color: #97a5be; }
+.candidate-assistant-context { margin-top: auto; padding: 18px 10px 8px; display: grid; gap: 6px; color: #8395b4; }
+.candidate-assistant-context > span { font-size: 10px; }
+.candidate-assistant-context > strong { color: #546f99; font-size: 14px; }
+.candidate-assistant-context > small { margin: 0; }
+.candidate-assistant-main { padding: 16px 0 0 20px; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: 22px minmax(0, 1fr) 48px 48px; grid-template-areas: 'mode mode' 'conversation conversation' 'actions toolbar' 'form form'; column-gap: 10px; height: 520px; box-sizing: border-box; min-width: 0; min-height: 0; }
+.candidate-assistant-mode { grid-area: mode; }
+.candidate-assistant-conversation { grid-area: conversation; }
+.candidate-assistant-toolbar { grid-area: toolbar; }
+.candidate-assistant-form { grid-area: form; }
+.candidate-assistant-mode { display: flex; justify-content: space-between; align-items: center; }
+.candidate-assistant-mode > strong { color: #526b97; font-size: 12px; }
+.candidate-assistant-mode > span { padding: 4px 7px; color: #99a5bc; font-size: 10px; border-radius: 5px; background: #f5f7fb; }
+.candidate-assistant-actions { grid-area: actions; min-width: 0; min-height: 0; padding: 4px 0; box-sizing: border-box; }
+.candidate-policy-browser { height: 100%; min-width: 0; min-height: 0; }
+.candidate-policy-topics { display: flex; align-items: center; gap: 12px; min-width: 0; max-width: 100%; height: 100%; box-sizing: border-box; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scrollbar-width: thin; scrollbar-color: #d3d8f1 transparent; margin: 0; padding: 1px 2px 5px; }
+.candidate-policy-group { flex: 0 0 auto; display: flex; align-items: center; gap: 6px; --topic-bg: #f4f2ff; --topic-border: #e4dff8; --topic-text: #8c80b8; }
+.candidate-policy-group.is-infrastructure { --topic-bg: #f0f5ff; --topic-border: #dce7fa; --topic-text: #7a96bc; }
+.candidate-policy-group.is-commerce { --topic-bg: #fff6ef; --topic-border: #f5e4d5; --topic-text: #b08e72; }
+.candidate-policy-group.is-contents { --topic-bg: #fbf1f6; --topic-border: #efdfeb; --topic-text: #ad87a4; }
+.candidate-policy-group.is-cooperation { --topic-bg: #eef8f7; --topic-border: #d9ece8; --topic-text: #75a39e; }
+.candidate-policy-topics button { justify-self: start; padding: 5px 9px; border: 1px solid var(--topic-border); border-radius: 16px; background: var(--topic-bg); color: var(--topic-text); font: inherit; font-size: 10px; text-align: left; line-height: 1.5; cursor: pointer; white-space: nowrap; }
+.candidate-policy-topics button:hover { border-color: var(--topic-text); }
+.candidate-policy-topics button[aria-pressed=true] { border-color: var(--topic-text); box-shadow: inset 0 0 0 1px var(--topic-text); font-weight: 600; }
+.candidate-assistant-conversation { min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #d2daf0 transparent; padding: 14px 8px 14px 0; }
+.candidate-assistant-welcome { display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; height: 100%; }
+.candidate-assistant-symbol { display: grid; place-items: center; padding: 12px; border-radius: 14px; color: #8c90db; background: #f2f2ff; }
+.candidate-assistant-welcome h4 { margin: 16px 0 8px; font-size: 16px; color: #4b638d; }
+.candidate-assistant-welcome p { margin: 0; font-size: 12px; color: #94a2bb; }
+.candidate-assistant-turn { margin: 10px 0 18px; }
+.candidate-assistant-user { width: fit-content; max-width: 85%; margin-left: auto; padding: 10px 14px; border-radius: 10px 10px 2px 10px; background: #eff0ff; color: #697da4; }
+.candidate-assistant-user > small { font-size: 9px; color: #999fcb; }
+.candidate-assistant-user p { font-size: 12px; margin: 4px 0 0; line-height: 1.7; overflow-wrap: anywhere; }
+.candidate-assistant-pending { font-size: 11px; color: #95a2ba; margin: 12px 0; }
+.candidate-assistant-response { padding: 14px 16px; border-radius: 9px; background: #f7f8fe; }
+.candidate-assistant-response > small { font-size: 10px; color: #929fc0; }
+.candidate-assistant-response .region-assistant-answer { margin-top: 0; padding: 0; background: transparent; line-height: 1.95; }
+.candidate-assistant-sources { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.candidate-assistant-sources a { color: #737fbd; background: #eff1fb; padding: 5px 7px; border-radius: 5px; font-size: 10px; }
+.candidate-assistant-evidence { margin-top: 12px; color: #8b9cbb; font-size: 10px; }
+.candidate-assistant-evidence pre { white-space: pre-wrap; overflow-wrap: anywhere; color: #6b83a9; padding: 10px; border-radius: 6px; background: #eef1fa; }
+.candidate-assistant-error { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; font-size: 12px; color: #b4828d; padding: 12px 0; }
+.candidate-assistant-error button { border: 1px solid #dce2f8; border-radius: 5px; padding: 5px 9px; background: #fff; color: #7b8cbc; cursor: pointer; }
+.candidate-assistant-toolbar { display: flex; align-items: center; justify-content: flex-end; padding: 0 0 4px; }
+.candidate-assistant-prompts { display: flex; flex-wrap: nowrap; align-items: center; gap: 6px; height: 100%; box-sizing: border-box; padding: 1px 2px 5px; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scrollbar-width: thin; scrollbar-color: #d3d8f1 transparent; }
+.candidate-assistant-prompts button { flex: 0 0 auto; padding: 5px 9px; background: #f4f3ff; border: 1px solid #e6e5fc; border-radius: 16px; color: #8588c6; font: inherit; font-size: 10px; line-height: 1.5; cursor: pointer; white-space: nowrap; }
+.candidate-assistant-reset { padding: 6px 10px; border: 1px solid #dfe3f8; border-radius: 6px; background: #f5f5ff; color: #8589bc; font: inherit; font-size: 10px; cursor: pointer; transition: background .15s, border-color .15s; }
+.candidate-assistant-reset:hover:not(:disabled) { background: #edeeff; border-color: #c7ccf0; }
+.candidate-assistant-form { display: flex; align-items: center; gap: 8px; padding: 7px; border: 1px solid #d7def7; border-radius: 8px; background: #fff; }
+.candidate-assistant-form:focus-within { border-color: #9598ec; box-shadow: 0 0 0 2px #f1f1ff; }
+.candidate-assistant-form input { flex: 1; min-width: 0; border: 0; outline: none; background: transparent; padding: 6px; color: #536d97; font: inherit; font-size: 12px; }
+.candidate-assistant-form input::placeholder { color: #9ba9c2; }
+.candidate-assistant-form button { border: 1px solid #e1e1fd; border-radius: 6px; background: #eeedff; color: #7c7ed0; padding: 8px 12px; font: inherit; font-size: 11px; cursor: pointer; white-space: nowrap; }
+.candidate-assistant button:disabled { opacity: .55; cursor: default; }
+.candidate-assistant button:focus-visible { outline: 2px solid #9699e7; outline-offset: 2px; }
+@media(max-width: 850px) { .candidate-assistant-layout { grid-template-columns: minmax(0, 1fr); } .candidate-assistant-menu { flex-direction: row; flex-wrap: wrap; border-right: 0; border-bottom: 1px solid #edf0fa; padding: 12px 0; } .candidate-assistant-menu > button { flex: 1; min-width: 145px; } .candidate-assistant-menu small, .candidate-assistant-context { display: none; } .candidate-assistant-main { padding-left: 0; } }

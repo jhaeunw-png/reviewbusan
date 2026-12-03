@@ -480,6 +480,25 @@ CREATE TABLE `tourism_category_amounts` (
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
+-- Table structure for table `domestic_tourism_category_amounts`
+-- 현지인과 외지인은 별도 저장하며, 두 유형의 합계가 내국인 소비다.
+--
+
+CREATE TABLE IF NOT EXISTS `domestic_tourism_category_amounts` (
+  `base_ym` char(7) NOT NULL COMMENT '기준 연월(YYYY-MM)',
+  `sgg_cd` char(5) NOT NULL COMMENT '소비 발생 시군구 코드',
+  `industry_id` tinyint(3) unsigned NOT NULL COMMENT '관광 대업종 ID',
+  `visitor_type` enum('현지인','외지인') NOT NULL COMMENT '소비자 유형(현지인·외지인)',
+  `spend_amt` bigint(20) unsigned NOT NULL COMMENT '관광소비 금액(천원)',
+  PRIMARY KEY (`base_ym`,`sgg_cd`,`industry_id`,`visitor_type`),
+  KEY `idx_domestic_spending_industry` (`industry_id`),
+  KEY `idx_domestic_spending_region` (`sgg_cd`),
+  CONSTRAINT `fk_domestic_spending_industry` FOREIGN KEY (`industry_id`) REFERENCES `tourism_categories` (`industry_id`) ON UPDATE CASCADE,
+  CONSTRAINT `fk_domestic_spending_region` FOREIGN KEY (`sgg_cd`) REFERENCES `sigungu` (`sgg_cd`) ON UPDATE CASCADE,
+  CONSTRAINT `chk_domestic_spending_base_ym` CHECK (`base_ym` regexp '^[0-9]{4}-(0[1-9]|1[0-2])$')
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='월별 시군구·업종·현지인/외지인별 관광소비 금액(천원)';
+
+--
 -- Table structure for table `tourism_content_localizations`
 --
 

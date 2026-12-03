@@ -12,6 +12,7 @@ VISITOR_FILTER = """(
 
 def get_monthly_facts(start_ym, end_ym, sgg_cd=None, visitor_type="전체"):
     params = dict(start_ym=start_ym, end_ym=end_ym, sgg_cd=sgg_cd, visitor_type=visitor_type)
+    params['spending_type_count'] = {'전체': 3, '내국인': 2}.get(visitor_type, 1)
     queries = {
         "visitors": f"""
             SELECT v.sgg_cd, v.base_ym, SUM(v.visitor_counts) AS observed_total,
@@ -22,15 +23,29 @@ def get_monthly_facts(start_ym, end_ym, sgg_cd=None, visitor_type="전체"):
               AND (:sgg_cd IS NULL OR v.sgg_cd = :sgg_cd) AND {VISITOR_FILTER}
             GROUP BY v.sgg_cd, v.base_ym
         """,
-        "spending": """
-            SELECT a.sgg_cd, a.base_ym, SUM(a.spend_amt) AS observed_total,
+        "spending": f"""
+            SELECT v.sgg_cd, v.base_ym,
+                   CASE WHEN COUNT(*) = :spending_type_count THEN SUM(v.spend_amt) END AS observed_total,
                    COUNT(*) AS observed_count
-            FROM tourism_category_amounts a
-            JOIN tourism_categories c ON c.industry_id = a.industry_id AND c.industry_nm = '전체'
-            JOIN sigungu s ON s.sgg_cd = a.sgg_cd AND s.sido_cd = '26'
-            WHERE a.base_ym BETWEEN :start_ym AND :end_ym
-              AND (:sgg_cd IS NULL OR a.sgg_cd = :sgg_cd)
-            GROUP BY a.sgg_cd, a.base_ym
+            FROM (
+                SELECT a.sgg_cd, a.base_ym, a.spend_amt,
+                       CONVERT('외국인' USING utf8mb4) COLLATE utf8mb4_unicode_ci AS visitor_type
+                FROM tourism_category_amounts a
+                JOIN tourism_categories c ON c.industry_id = a.industry_id AND c.industry_nm = '전체'
+                WHERE a.base_ym BETWEEN :start_ym AND :end_ym
+                  AND (:sgg_cd IS NULL OR a.sgg_cd = :sgg_cd)
+                UNION ALL
+                SELECT CONVERT(a.sgg_cd USING utf8mb4) COLLATE utf8mb4_unicode_ci,
+                       CONVERT(a.base_ym USING utf8mb4) COLLATE utf8mb4_unicode_ci,
+                       a.spend_amt, CONVERT(a.visitor_type USING utf8mb4) COLLATE utf8mb4_unicode_ci
+                FROM domestic_tourism_category_amounts a
+                JOIN tourism_categories c ON c.industry_id = a.industry_id AND c.industry_nm = '전체'
+                WHERE a.base_ym BETWEEN :start_ym AND :end_ym
+                  AND (:sgg_cd IS NULL OR a.sgg_cd = :sgg_cd)
+            ) v
+            JOIN sigungu s ON s.sgg_cd = v.sgg_cd AND s.sido_cd = '26'
+            WHERE {VISITOR_FILTER}
+            GROUP BY v.sgg_cd, v.base_ym
         """,
         "transport": """
             SELECT p.sgg_cd, p.base_ym, SUM(p.use_cnt) AS observed_total,

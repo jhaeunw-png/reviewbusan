@@ -1,22 +1,12 @@
 import ClusterHeatmap from './ClusterHeatmap';
 import { TourismScatterView } from './TourismScatter';
-import useTourismClusters from '../hooks/useTourismClusters';
 import BusanMap from './BusanMap';
 import LoadingIndicator from './LoadingIndicator';
 import { clusterColors } from '../utils/clusterColors';
 import { clusterFeatures, formatClusterFeature } from '../utils/clusterFeatures';
 import './ClusterAnalysis.css';
 
-export default function ClusterAnalysis({ result, ...props }) {
-  return result ? <ClusterAnalysisView {...props} result={result}/> : <ConnectedClusterAnalysis {...props}/>;
-}
-
-function ConnectedClusterAnalysis({ year, visitor, ...props }) {
-  const result = useTourismClusters(year, 5, year, visitor);
-  return <ClusterAnalysisView {...props} year={year} visitor={visitor} result={result}/>;
-}
-
-function ClusterAnalysisView({ result, year, visitor, chartHeight = 280, className = '', showMap = false, region, onRegion }) {
+export default function ClusterAnalysis({ result, year, visitor, chartHeight = 280, className = '', showMap = false, region, onRegion }) {
   const points = result.data?.points ?? [];
   const regionColors = Object.fromEntries(points.map(point => [point.sgg_cd, clusterColors[point.cluster - 1]]));
   const descriptions = Object.fromEntries(points.map(point => [point.sgg_cd, `${point.sgg_nm} · 군집 ${point.cluster}`]));

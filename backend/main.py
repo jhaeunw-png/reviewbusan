@@ -4,7 +4,7 @@ from fastapi import APIRouter, FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from routes import (
-    clusters, dashboard, nationalities, sidos, sigungu, spending,
+    clusters, dashboard, diagnosis, forecast, nationalities, sidos, sigungu, spending,
     stay_metrics, tourism, tourism_categories, visitors,
 )
 from controllers.health import get_health
@@ -31,6 +31,8 @@ api_router = APIRouter(prefix="/api")
 api_router.include_router(sidos.router)
 api_router.include_router(sigungu.router)
 api_router.include_router(dashboard.router)
+api_router.include_router(diagnosis.router)
+api_router.include_router(forecast.router)
 api_router.include_router(nationalities.router)
 api_router.include_router(tourism_categories.router)
 api_router.include_router(visitors.router)

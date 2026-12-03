@@ -14,6 +14,7 @@ FEATURES = {
     'tourism_resource_count': '관광지 수',
     'spend_per_visitor': '1인당 관광소비',
     'lodging_spend_pct': '숙박소비비율',
+    'local_pct': '현지인 비율',
     'outside_pct': '외지인 비율',
     'foreign_pct': '외국인 비율',
     'capital_pct': '외지인 중 수도권 비중',
@@ -47,6 +48,7 @@ def build_features(regions, sources, counts):
             'tourism_resource_count': counts['tourism_resource_count'].get(code, 0),
             'spend_per_visitor': spend / visitors,
             'lodging_spend_pct': total('spending', 'lodging') / spend * 100,
+            'local_pct': total('visitors', 'local_count') / visitors * 100,
             'outside_pct': total('visitors', 'outside') / visitors * 100,
             'foreign_pct': total('visitors', 'foreign_count') / visitors * 100,
             'capital_pct': total('residences', 'capital') / origins * 100,
@@ -111,8 +113,6 @@ def analyze(rows, cluster_count=None):
 
 def get_clusters(start_ym, end_ym, cluster_count=5, visitor_type='전체'):
     validate_filters(start_ym, end_ym, visitor_type=visitor_type)
-    if visitor_type not in ('전체', '내국인', '외국인'):
-        raise ValueError(400, '군집 분석 방문자 유형은 전체, 내국인, 외국인 중 하나여야 합니다.')
     rows, months, excluded = build_features(sigungu.get_sigungu('26'), clusters.get_sources(start_ym, end_ym, visitor_type), facilities.get_facility_counts())
     return {
         **analyze(rows, cluster_count), 'filters': {'start_ym': start_ym, 'end_ym': end_ym, 'visitor_type': visitor_type},
@@ -122,5 +122,6 @@ def get_clusters(start_ym, end_ym, cluster_count=5, visitor_type='전체'):
                    'period_basis': 'all_districts_common_months', 'visitor_scope': visitor_type,
                    'feature_scopes': {key: visitor_type if key == 'visitor_count' else '전체 공통 지표' for key in FEATURES},
                    'facility_scope': '현재 시설 스냅샷', 'spend_unit': '천원/방문자',
-                   'axis_meaning': '표준화한 10개 지표의 주성분 1·2. 군집은 PCA 이전 10차원에서 계산합니다.'},
+                   'visitor_composition': '현지인·외지인·외국인 비율은 전체 방문 수를 분모로 계산하며 합계가 100%입니다. 세 지표를 각각 표준화해 구성 비율에 추가 가중이 적용됩니다.',
+                   'axis_meaning': '표준화한 11개 지표의 주성분 1·2. 군집은 PCA 이전 11차원에서 계산합니다.'},
     }

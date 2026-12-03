@@ -6,6 +6,7 @@ export function describeCluster(profile, visitor = '전체') {
   const z = profile.standardized_mean;
   const value = key => Number.isFinite(z[key]) ? z[key] : 0;
   const candidates = [
+    ['현지인 중심', value('local_pct'), ['local_pct']],
     ['외국인 유입', value('foreign_pct'), ['foreign_pct']],
     ['외지인 유입', value('outside_pct'), ['outside_pct']],
     ['방문 활성', value('visitor_count'), ['visitor_count']],
@@ -22,7 +23,7 @@ export function describeCluster(profile, visitor = '전체') {
     if (items.length < 2 && !(inflow(item[0]) && items.some(other => inflow(other[0])))) return [...items, item];
     return items;
   }, []);
-  const living = value('outside_pct') < -0.5 && value('foreign_pct') < -0.5 && value('transport_count') > 0.3;
+  const living = value('local_pct') >= 0.5 && value('outside_pct') < -0.5 && value('foreign_pct') < -0.5 && value('transport_count') > 0.3;
   const name = living ? '일반생활권형' : chosen.length ? `${chosen.map(item => item[0]).join('·')}형` : '복합·균형형';
   const labels = Object.fromEntries(clusterFeatures.map(([key, label]) => [key, key === 'visitor_count' ? `${visitor} 방문 수` : label]));
   const high = Object.entries(z).filter(([, score]) => score >= 0.5).sort((a, b) => b[1] - a[1]).slice(0, 2);

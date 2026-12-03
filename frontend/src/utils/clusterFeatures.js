@@ -5,6 +5,7 @@ export const clusterFeatures = [
   ['tourism_resource_count', '관광지 수', '개소', 0],
   ['spend_per_visitor', '1인당 관광소비', '원', 1],
   ['lodging_spend_pct', '숙박소비비율', '%', 1],
+  ['local_pct', '현지인 비율', '%', 1],
   ['outside_pct', '외지인 비율', '%', 1],
   ['foreign_pct', '외국인 비율', '%', 1],
   ['capital_pct', '외지인 중 수도권 비중', '%', 1],

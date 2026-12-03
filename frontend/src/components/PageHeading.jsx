@@ -1,6 +1,6 @@
 import { regions } from './Dashboard';
 
-export default function PageHeading({ title, description, year, setYear, years, yearsLoading, yearsError, region, setRegion, visitor, setVisitor, showRegion = true, showYear = true }) {
+export default function PageHeading({ title, description, year, setYear, years, yearsLoading, yearsError, region, setRegion, visitor, setVisitor, showRegion = true, showYear = true, showAllYears = true, showVisitor = true }) {
   return (
 <div className="page-heading">
             <div>
@@ -19,11 +19,11 @@ export default function PageHeading({ title, description, year, setYear, years, 
                 기준 연도
                 <select value={year} onChange={e => setYear(e.target.value)} disabled={!years.length}>
                   {!years.length && <option value="">{yearsLoading ? '불러오는 중' : yearsError ? '조회 실패' : '데이터 없음'}</option>}
-                  {years.length > 0 && <option value="all">전체</option>}
+                  {showAllYears && years.length > 0 && <option value="all">전체</option>}
                   {years.map(value => <option key={value} value={value}>{value}</option>)}
                 </select>
               </label>}
-              {[
+              {showVisitor && [
                 [
                   "방문자 유형",
                   visitor,

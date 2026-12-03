@@ -269,8 +269,12 @@ foreign_industry_source = pd.read_csv(
     "sources/results/외국인_업종_국적별_관광소비_및_방문.csv",
     usecols=["DPTR_REGN_NM"],
 )
+domestic_industry_source = pd.read_csv(
+    "sources/results/내국인_관광소비.csv",
+    usecols=["DPTR_REGN_NM"],
+)
 industries = pd.concat(
-    [industry_source, foreign_industry_source],
+    [industry_source, foreign_industry_source, domestic_industry_source],
     ignore_index=True,
 )
 industries = industries.rename(columns={"DPTR_REGN_NM": "industry_nm"})
@@ -304,6 +308,46 @@ if df["industry_id"].isna().any():
 df = df[["base_ym", "sgg_cd", "industry_id", "spend_amt"]]
 df.to_sql(
     "tourism_category_amounts",
+    con=engine,
+    if_exists="append",
+    index=False,
+    chunksize=5000,
+)
+
+
+# 현지인·외지인 업종별 관광소비 (천원)
+df = pd.read_csv(
+    "sources/results/내국인_관광소비.csv",
+    dtype={"SGG_CD": "string", "YEAR_MONTH": "string"},
+)
+df = df.rename(columns={
+    "YEAR_MONTH": "base_ym",
+    "SGG_CD": "sgg_cd",
+    "DPTR_REGN_NM": "industry_nm",
+    "TOU_DIV_NM": "visitor_type",
+    "TOU_NUM": "spend_amt",
+})
+if not df["visitor_type"].isin(["현지인", "외지인"]).all():
+    raise ValueError("내국인 관광소비의 유형은 현지인 또는 외지인이어야 합니다.")
+if not df["base_ym"].str.fullmatch(r"[0-9]{4}-(0[1-9]|1[0-2])", na=False).all():
+    raise ValueError("내국인 관광소비 기준 연월 형식이 올바르지 않습니다.")
+region_keys = pd.read_sql("SELECT sgg_cd FROM sigungu WHERE sido_cd = '26'", con=engine)
+if not df["sgg_cd"].isin(region_keys["sgg_cd"]).all():
+    raise ValueError("내국인 관광소비에 등록되지 않은 부산 구·군 코드가 있습니다.")
+df = df.merge(industry_keys, on="industry_nm", how="left", validate="many_to_one")
+if df["industry_id"].isna().any():
+    raise ValueError("대업종 ID가 생성되지 않은 내국인 관광소비 데이터가 있습니다.")
+df["spend_amt"] = pd.to_numeric(df["spend_amt"], errors="raise")
+if (df["spend_amt"].isna().any() or (df["spend_amt"] < 0).any()
+        or (df["spend_amt"] % 1 != 0).any()):
+    raise ValueError("내국인 관광소비 금액은 천원 단위의 0 이상 정수여야 합니다.")
+df["spend_amt"] = df["spend_amt"].astype("int64")
+df = df[["base_ym", "sgg_cd", "industry_id", "visitor_type", "spend_amt"]]
+if df.duplicated(["base_ym", "sgg_cd", "industry_id", "visitor_type"]).any():
+    raise ValueError("동일 연월·구군·업종·유형의 내국인 관광소비 데이터가 중복되었습니다.")
+
+df.to_sql(
+    "domestic_tourism_category_amounts",
     con=engine,
     if_exists="append",
     index=False,

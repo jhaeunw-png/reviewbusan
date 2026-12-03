@@ -27,15 +27,17 @@ dependencies:
       - python-multipart
       - uvicorn[standard]
       - pydantic-settings
-      - langchain==0.3.27
-      - langchain-community==0.3.31
-      - langchain-openai==0.3.35
-      - langchain-text-splitters==0.3.11
-      - openai==2.3.0
+      - langchain==1.5.2
+      - langchain-core==1.8.5
+      - langchain-community==0.4.2
+      - langchain-openai==1.8.5
+      - langchain-text-splitters==1.2.0
+      - langchain-classic==1.1.0
+      - langgraph==1.2.25
+      - openai==2.54.0
       - sqlglot==30.35.0
       - sentence-transformers==5.1.1
-      - langchain-core
-      - langchain-huggingface==0.3.0
+      - langchain-huggingface==1.3.0
       - faiss-cpu==1.14.3
       - transformers>=4.41,<5
       - nl2sql-py

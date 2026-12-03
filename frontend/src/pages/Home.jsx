@@ -1,5 +1,5 @@
 import VisitTrends from '../components/VisitTrends'
-import ClusterAnalysis from '../components/ClusterAnalysis'
+import InterestWordCloud from '../components/InterestWordCloud'
 import VisitorRankings from '../components/VisitorRankings'
 import OverviewStats from '../components/OverviewStats'
 import OverviewMap from '../components/OverviewMap'
@@ -21,7 +21,7 @@ export default function Home() {
           <VisitorRankings year={year} visitor={visitor} />
         </div>
       </section>
-      <ClusterAnalysis year={year} visitor={visitor} className="home-analysis-panel"/>
+      <InterestWordCloud year={year} audienceMode className="home-interest-panel"/>
     </div>
     <div className="home-bottom-grid">
       <div className="home-trend-panel"><VisitTrends {...p} chartHeight={220}/></div>

@@ -5,6 +5,14 @@ from services.responses import period_response
 LANGUAGES = ("내국인", "영어권", "일본어", "중간체", "중번체")
 
 
+def get_foreign_interests(start_ym, end_ym, sgg_cd=None, limit=100):
+    validate_limit(limit)
+    validate_filters(start_ym, end_ym, sgg_cd)
+    return period_response(start_ym, end_ym, sgg_cd,
+                           tourism.get_foreign_interests(start_ym, end_ym, sgg_cd, limit),
+                           scope="외국어권 콘텐츠 조회 합계", unit="콘텐츠 조회 수")
+
+
 def get_interests(start_ym, end_ym, sgg_cd=None, language=None, limit=10):
     validate_limit(limit)
     validate_filters(start_ym, end_ym, sgg_cd)

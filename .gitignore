@@ -8,3 +8,5 @@ temp
 package-lock.json
 __pycache__
 *pyc
+backend/.cache/
+/artifacts/

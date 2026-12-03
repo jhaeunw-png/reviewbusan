@@ -29,12 +29,12 @@ def _metrics(facts, months, district_count, visitor_type):
     spend_total = _sum_observed(spending)
     return {
         "visitor_count": visitor_total if observed_visitors == expected * type_count else None,
-        "spend_amt": spend_total if observed_spending == expected else None,
+        "spend_amt": spend_total if observed_spending == expected * type_count else None,
         "transport_use_count": _sum_observed(facts["transport"]),
         "coverage": {
             "visitors": {"observed": observed_visitors, "expected": expected * type_count,
                          "observed_total": visitor_total},
-            "spending": {"observed": observed_spending, "expected": expected, "observed_total": spend_total},
+            "spending": {"observed": observed_spending, "expected": expected * type_count, "observed_total": spend_total},
             "transport": {"observed_district_months": len(facts["transport"]), "expected_district_months": expected},
         },
     }
@@ -44,7 +44,7 @@ def _metadata(start_ym, end_ym, sgg_cd, visitor_type):
     return {
         "filters": dict(start_ym=start_ym, end_ym=end_ym, sgg_cd=sgg_cd, visitor_type=visitor_type),
         "units": {"visitor_count": "명(월별 누적, 순방문자 아님)", "spend_amt": "천원", "transport_use_count": "이용 인원", "facilities": "개소"},
-        "spend_scope": "전체(방문자 유형 필터 미적용)",
+        "spend_scope": visitor_type,
         "facility_scope": "현재 시설 스냅샷(연도별 이력 아님)",
     }
 

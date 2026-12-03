@@ -1,4 +1,4 @@
-.cluster-type-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; margin: 18px 0; }
+.cluster-type-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; margin: 18px 0 0; }
 .cluster-type-card { min-width: 0; display: flex; flex-direction: column; padding: 20px 16px; background: #fff; border: 1px solid #e0e8fb; border-top: 3px solid var(--cluster-color); border-radius: 12px; }
 .cluster-type-card > small { color: var(--cluster-color); font-size: 11px; }
 .cluster-type-card > h3 { margin: 16px 0 12px; color: #253f72; font-size: 16px; line-height: 1.6; overflow-wrap: anywhere; }

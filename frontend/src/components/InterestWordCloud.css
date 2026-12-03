@@ -1,0 +1,19 @@
+.interest-cloud-card { min-width: 0; margin: 18px 0; }
+.interest-cloud-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+.interest-cloud-heading h3 { margin: 0; color: #253f72; }
+.interest-cloud-controls { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
+.interest-cloud-tabs { display: flex; padding: 3px; background: #f2f4fe; border-radius: 7px; }
+.interest-cloud-tabs button { border: 0; padding: 7px 10px; border-radius: 5px; background: transparent; color: #8a9bb7; font-size: 12px; }
+.interest-cloud-tabs button[aria-pressed="true"] { background: white; color: #6778dc; box-shadow: 0 1px 4px #7281ca12; }
+.interest-cloud-controls select { max-width: 140px; padding: 7px 10px; border: 1px solid #dce3ff; border-radius: 6px; background: white; color: #657caa; font-size: 12px; }
+.interest-cloud-stage { min-height: 260px; display: grid; align-items: center; overflow-x: auto; padding: 8px 0; background: radial-gradient(ellipse at center, #f8fbff 0%, #fff 65%); scrollbar-width: thin; scrollbar-color: #cbd5ed transparent; }
+.busan-word-cloud { display: block; width: 100%; min-width: 0; max-width: none; height: 270px; }
+.interest-cloud-word { font-family: 'Pretendard Variable', sans-serif; cursor: default; transition: fill .15s; }
+.interest-cloud-word.is-top { filter: saturate(1.03); }
+.interest-cloud-word:hover, .interest-cloud-word:focus-visible { fill: #243f89; }
+.interest-cloud-word:focus-visible { outline: 2px solid #abb7f5; outline-offset: 3px; }
+.interest-cloud-caption { min-height: 24px; display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; color: #92a1bd; font-size: 11px; }
+.interest-cloud-caption strong { color: #5d73aa; font-weight: 600; }
+.interest-cloud-message { color: #8b9dbd; text-align: center; font-size: 12px; margin: 0; }
+.interest-cloud-message button { margin-left: 10px; border: 1px solid #dce3ff; border-radius: 5px; padding: 5px 9px; color: #7183c3; background: #f2f4ff; }
+@media (max-width: 760px) { .interest-cloud-stage { min-height: 240px; } }

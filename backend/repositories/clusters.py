@@ -9,6 +9,7 @@ def get_sources(start_ym, end_ym, visitor_type='전체'):
                    SUM(CASE WHEN :visitor_type = '전체'
                        OR (:visitor_type = '내국인' AND visitor_type IN ('현지인', '외지인'))
                        OR visitor_type = :visitor_type THEN visitor_counts ELSE 0 END) AS selected_total,
+                   SUM(CASE WHEN visitor_type = '현지인' THEN visitor_counts ELSE 0 END) AS local_count,
                    SUM(CASE WHEN visitor_type = '외지인' THEN visitor_counts ELSE 0 END) AS outside,
                    SUM(CASE WHEN visitor_type = '외국인' THEN visitor_counts ELSE 0 END) AS foreign_count
             FROM visitor_type_counts WHERE base_ym BETWEEN :start_ym AND :end_ym

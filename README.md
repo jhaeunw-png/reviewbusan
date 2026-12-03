@@ -27,7 +27,7 @@ Conda가 설치되어 있어야 합니다.
 
 ```bash
 conda env create -f environment.yml
-conda activate rise_team_1
+conda activate rise_team_2
 ```
 
 이미 환경을 만든 뒤 `environment.yml`이 바뀌었다면 다음 명령으로 갱신할 수 있습니다.

@@ -13,7 +13,7 @@ class ClusterAnalysisTests(unittest.TestCase):
         for code in ['a', 'b']:
             for month in ['2026-01', '2026-02']:
                 for source, fields in {
-                    'visitors': dict(total=100, selected_total=100, outside=50, foreign_count=10),
+                    'visitors': dict(total=100, selected_total=100, local_count=40, outside=50, foreign_count=10),
                     'spending': dict(total=1000, lodging=200),
                     'residences': dict(total=50, capital=20),
                     'stays': dict(ratio=8), 'transport': dict(total=300),
@@ -26,12 +26,15 @@ class ClusterAnalysisTests(unittest.TestCase):
         self.assertEqual(excluded, [])
         self.assertEqual(rows[0]['features']['spend_per_visitor'], 10)
         self.assertEqual(rows[0]['features']['lodging_spend_pct'], 20)
+        self.assertEqual(rows[0]['features']['local_pct'], 40)
+        self.assertEqual(sum(rows[0]['features'][key] for key in ['local_pct', 'outside_pct', 'foreign_pct']), 100)
         self.assertEqual(rows[0]['features']['capital_pct'], 40)
         self.assertEqual(rows[0]['features']['transport_count'], 300)
         sources['visitors'][0]['selected_total'] = 10
         filtered, _, _ = build_features(regions, sources, counts)
         self.assertEqual(filtered[0]['features']['visitor_count'], 10)
         self.assertEqual(filtered[0]['features']['spend_per_visitor'], 10)
+        self.assertEqual(filtered[0]['features']['local_pct'], 40)
         sources['stays'] = []
         with self.assertRaises(ValueError):
             build_features(regions, sources, counts)

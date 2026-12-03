@@ -10,7 +10,7 @@ export default function VisitTrends({ year, availableYears = [], sggCd, visitor,
   const [metric, setMetric] = useState('spend_amt');
   const earliest = availableYears.length ? Math.min(...availableYears.map(Number)) : Number(year);
   const startYear = year === 'all' ? 'all' : year ? String(Math.max(earliest, Number(year) - 4)) : '';
-  const { data, loading, error, retry } = useVisitTrends({ year, startYear, sggCd, visitor, breakdown: metric === 'visitor_count' });
+  const { data, loading, error, retry } = useVisitTrends({ year, startYear, sggCd, visitor, breakdown: true });
   const title = year === 'all' ? '전체 기간 방문·소비 추이' : year ? `${startYear === year ? year : `${startYear}–${year}`} 방문·소비 추이` : '방문·소비 추이';
 
   return <Card title={title}
