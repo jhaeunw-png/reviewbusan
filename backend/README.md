@@ -6,7 +6,11 @@ python main.py
 ```
 
 환경변수는 실행 위치와 관계없이 `backend/.env`에서 읽습니다.
-Swagger 문서는 `http://localhost:8000/docs`에 있습니다.
+Swagger 문서는 `http://localhost:8001/docs`에 있습니다.
+
+홀리몰리 rebuild(API 8000, 개발 화면 5173)와 동시에 실행할 수 있도록
+리뷰산은 API 8001, 개발 화면 5174 포트를 사용합니다.
+별도로 Uvicorn을 실행할 때도 `uvicorn main:app --port 8001`을 사용합니다.
 
 군집 분석 의존성은 `pip install -r requirements-clustering.txt`로 설치합니다.
 분석 지표·축 산식·API 사용법은 [CLUSTERING.md](CLUSTERING.md)에 정리했습니다.

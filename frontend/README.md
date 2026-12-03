@@ -1,5 +1,9 @@
 # React + Vite
 
+리뷰산 개발 화면은 `npm run dev`로 실행하며 주소는 `http://localhost:5174`입니다.
+`/api` 요청은 `http://127.0.0.1:8001`로 전달합니다.
+5174 포트가 사용 중이면 다른 포트로 자동 변경하지 않고 실행을 중단합니다.
+
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
 Currently, two official plugins are available:

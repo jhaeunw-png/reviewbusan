@@ -1,0 +1,92 @@
+name: reviewbusan
+
+services:
+  db:
+    image: mariadb:11.8
+    restart: unless-stopped
+    environment:
+      TZ: ${TZ:-Asia/Seoul}
+      MARIADB_DATABASE: ${MYSQL_DATABASE:?Set MYSQL_DATABASE in .env.docker}
+      MARIADB_USER: ${MYSQL_USER:?Set MYSQL_USER in .env.docker}
+      MARIADB_PASSWORD: ${MYSQL_PASSWORD:?Set MYSQL_PASSWORD in .env.docker}
+      MARIADB_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Set MYSQL_ROOT_PASSWORD in .env.docker}
+    ports:
+      - "127.0.0.1:${DB_HOST_PORT:-13308}:3306"
+    volumes:
+      - db-data:/var/lib/mysql
+      - ./database/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 60
+      start_period: 60s
+
+  backend:
+    image: python:3.12-slim-bookworm
+    working_dir: /app/backend
+    command: ["sh", "/app/docker/start-backend.sh"]
+    restart: unless-stopped
+    init: true
+    env_file:
+      - ${APP_ENV_FILE:-.env.docker}
+    environment:
+      PYTHONDONTWRITEBYTECODE: "1"
+      PYTHONUNBUFFERED: "1"
+      PIP_NO_CACHE_DIR: "1"
+      WATCHFILES_FORCE_POLLING: "true"
+      DB_HOST: db
+      DB_PORT: "3306"
+      OMP_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+      TOKENIZERS_PARALLELISM: "false"
+    ports:
+      - "127.0.0.1:${API_HOST_PORT:-8001}:8000"
+    volumes:
+      - ./:/app
+      - python-deps:/opt/venv
+      - backend-cache:/app/backend/.cache
+      - ./artifacts:/app/artifacts:ro
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "/opt/venv/bin/python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=5)"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 600s
+
+  frontend:
+    image: node:22-bookworm-slim
+    working_dir: /app/frontend
+    init: true
+    command: ["sh", "/app/docker/start-frontend.sh"]
+    environment:
+      API_PROXY_TARGET: http://backend:8000
+      VITE_API_BASE_URL: /api
+      VITE_ALLOWED_HOSTS: ${VITE_ALLOWED_HOSTS:-.cjcho.site}
+      DEV_PORT: "5174"
+      DEV_USE_POLLING: "true"
+    volumes:
+      - ./frontend:/app/frontend
+      - ./docker:/app/docker:ro
+      - node-deps:/app/frontend/node_modules
+    restart: unless-stopped
+    ports:
+      - "${FRONTEND_BIND_HOST:-0.0.0.0}:${FRONTEND_HOST_PORT:-15174}:5174"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:5174/').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 120s
+    depends_on:
+      backend:
+        condition: service_healthy
+
+volumes:
+  db-data:
+  python-deps:
+  node-deps:
+  backend-cache:

@@ -180,7 +180,9 @@ def generate_answer(context, question, history, model, purpose=None):
     if purpose:
         from services.candidate_assistance import TASK_PROMPTS
         prompt += '\n이 대화의 용도별 응답 규칙(초기 종합진단 형식 대신 적용):\n' + TASK_PROMPTS[purpose]
-    llm = ChatOpenAI(model=model, temperature=0, timeout=35, max_retries=0, max_tokens=1800)
+    # GPT-6 reasoning models reject custom temperature values.
+    model_options = {'use_responses_api': True} if model.startswith('gpt-6') else {'temperature': 0}
+    llm = ChatOpenAI(model=model, timeout=35, max_retries=0, max_tokens=1800, **model_options)
     agent = create_agent(model=llm, tools=tools, system_prompt=prompt)
     messages = [{'role': 'user', 'content': f'조회 조건과 검증된 기초 자료:\n{_json(context)}'}]
     messages.extend(history)
@@ -236,7 +238,15 @@ def get_diagnosis(start_ym, end_ym, sgg_cd, visitor_type='전체', question='', 
                 raise
             raise ValueError(502, 'AI 진단 생성 설정을 확인해 주세요.') from error
         except Exception as error:
-            logger.warning('Diagnosis generation failed: %s', type(error).__name__)
+            body = getattr(error, 'body', None)
+            details = body if isinstance(body, dict) else {}
+            if isinstance(details.get('error'), dict):
+                details = details['error']
+            logger.warning(
+                'Diagnosis generation failed: %s status=%s code=%s param=%s request_id=%s',
+                type(error).__name__, getattr(error, 'status_code', None),
+                details.get('code'), details.get('param'), getattr(error, 'request_id', None),
+            )
             raise ValueError(502, 'AI 진단 요청에 실패했습니다. API 설정을 확인하거나 잠시 후 다시 시도해 주세요.') from error
         payload = {**answer, 'filters': context['filters'], 'model': model,
                    'generated_at': datetime.now(timezone.utc).isoformat(),

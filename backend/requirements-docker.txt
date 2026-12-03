@@ -1,0 +1,7 @@
+fastapi>=0.115,<1
+uvicorn[standard]>=0.34,<1
+SQLAlchemy>=2,<3
+PyMySQL>=1.1,<2
+python-dotenv>=1,<2
+-r requirements-forecast.txt
+-r requirements-llm.txt
