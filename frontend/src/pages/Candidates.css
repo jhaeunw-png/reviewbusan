@@ -177,3 +177,6 @@
 @media (max-width: 850px) { .candidate-method-steps { grid-template-columns: minmax(0, 1fr); gap: 20px; } }
 @media (max-width: 1100px) { .candidate-analysis-grid { grid-template-columns: minmax(0, 1fr); } .candidate-region-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 700px) { .candidate-cluster-content, .candidate-region-grid { grid-template-columns: minmax(0, 1fr); } .candidate-results-heading { align-items: flex-start; flex-direction: column; } }
+
+.candidate-map-legend span { white-space: normal; line-height: 1.5; }
+.candidate-map-legend i { flex-shrink: 0; }

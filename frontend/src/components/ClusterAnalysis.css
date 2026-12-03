@@ -22,3 +22,6 @@
 .cluster-map-details dl > div { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 2px 0; }
 .cluster-map-details dt { color: #7c91b8; }
 .cluster-map-details dd { margin: 0; white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+.cluster-analysis-map-legend span { min-width: 0; line-height: 1.5; }
+.cluster-analysis-map-legend i { flex-shrink: 0; }

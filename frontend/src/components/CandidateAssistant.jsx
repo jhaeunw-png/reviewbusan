@@ -48,7 +48,7 @@ function MenuIcon({ type }) {
   </svg>;
 }
 
-export default function CandidateAssistant({ region, year }) {
+export default function CandidateAssistant({ region, year, clusterName }) {
   const [mode, setMode] = useState('data');
   const [sessions, setSessions] = useState({});
   const sessionsRef = useRef({});
@@ -152,7 +152,7 @@ export default function CandidateAssistant({ region, year }) {
           <span><strong>{item.title}</strong><small>{item.description}</small></span>
         </button>)}
         <div className="candidate-assistant-context"><span>함께 살펴볼 지역</span><strong>{isBusan ? '부산 16개 구·군' : region.sgg_nm}</strong>
-          <small>{isBusan ? (mode === 'cluster_policy' ? '선택 연도 군집별 비교' : '구·군별 비교') : `${region.status_label} · 군집 ${region.cluster}`}</small>
+          <small>{isBusan ? (mode === 'cluster_policy' ? '선택 연도 군집별 비교' : '구·군별 비교') : `${region.status_label} · ${clusterName ?? "유형 정보 없음"}`}</small>
         </div>
       </nav>
       <div className="candidate-assistant-main">

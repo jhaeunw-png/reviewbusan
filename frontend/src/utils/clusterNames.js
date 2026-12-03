@@ -34,3 +34,8 @@ export function describeCluster(profile, visitor = '전체') {
   ].filter(Boolean).join(' ');
   return { name, description };
 }
+
+// Use the same profile-derived type names across maps, charts and detail cards.
+export function getClusterNames(data, visitor = data?.filters?.visitor_type ?? '전체') {
+  return Object.fromEntries((data?.profiles ?? []).map(profile => [profile.cluster, describeCluster(profile, visitor).name]));
+}

@@ -11,7 +11,7 @@ export default function ClusterTypeCards({ result, visitor }) {
       const { name, description } = describeCluster(profile, visitor);
       const members = result.data.points.filter(point => point.cluster === profile.cluster);
       return <article className="cluster-type-card" key={profile.cluster} style={{ '--cluster-color': clusterColors[profile.cluster - 1] }}>
-        <small>군집 {profile.cluster} · {members.length}개 구·군</small>
+        <small>{members.length}개 구·군</small>
         <h3>{name}</h3>
         <p>{description}</p>
         <div className="cluster-type-members">{members.map(point => <span key={point.sgg_cd}>{point.sgg_nm}</span>)}</div>

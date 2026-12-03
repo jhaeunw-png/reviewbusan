@@ -1,3 +1,4 @@
+import { getClusterNames } from '../utils/clusterNames';
 import ClusterHeatmap from './ClusterHeatmap';
 import { TourismScatterView } from './TourismScatter';
 import BusanMap from './BusanMap';
@@ -7,11 +8,12 @@ import { clusterFeatures, formatClusterFeature } from '../utils/clusterFeatures'
 import './ClusterAnalysis.css';
 
 export default function ClusterAnalysis({ result, year, visitor, chartHeight = 280, className = '', showMap = false, region, onRegion }) {
+  const names = getClusterNames(result.data, visitor);
   const points = result.data?.points ?? [];
   const regionColors = Object.fromEntries(points.map(point => [point.sgg_cd, clusterColors[point.cluster - 1]]));
-  const descriptions = Object.fromEntries(points.map(point => [point.sgg_cd, `${point.sgg_nm} · 군집 ${point.cluster}`]));
+  const descriptions = Object.fromEntries(points.map(point => [point.sgg_cd, `${point.sgg_nm} · ${names[point.cluster]}`]));
   const tooltips = Object.fromEntries(points.map(point => [point.sgg_cd, <div className="cluster-map-details" key={point.sgg_cd}>
-    <strong>{point.sgg_nm} · 군집 {point.cluster} · {visitor}</strong>
+    <strong>{point.sgg_nm} · {names[point.cluster]} · {visitor}</strong>
     <dl>{clusterFeatures.map(feature => <div key={feature[0]}>
       <dt>{feature[1]}{visitor !== '전체' && feature[0] !== 'visitor_count' ? ' (전체)' : ''}</dt>
       <dd>{formatClusterFeature(point.features, feature)}</dd>
@@ -28,7 +30,7 @@ export default function ClusterAnalysis({ result, year, visitor, chartHeight = 2
                 <BusanMap selectedRegion={region} onSelect={onRegion} regionColors={regionColors} regionDescriptions={descriptions} regionTooltips={tooltips}
                   defaultColor="#edf0f5" viewBox="28 -4 776 744"/>
                 <div className="cluster-analysis-map-legend">{Array.from({ length: result.data?.cluster_count ?? 0 }, (_, index) =>
-                  <span key={index}><i style={{ background: clusterColors[index] }}/>군집 {index + 1}</span>)}</div>
+                  <span key={index}><i style={{ background: clusterColors[index] }}/>{names[index + 1]}</span>)}</div>
               </>}
         </div>
       </section>}

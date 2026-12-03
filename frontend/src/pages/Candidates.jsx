@@ -8,7 +8,7 @@ import CandidateAssistant from '../components/CandidateAssistant';
 import LoadingIndicator from '../components/LoadingIndicator';
 import useActivationCandidates from '../hooks/useActivationCandidates';
 import { clusterColors } from '../utils/clusterColors';
-import { describeCluster } from '../utils/clusterNames';
+import { describeCluster, getClusterNames } from '../utils/clusterNames';
 import { clusterFeatures, formatClusterFeature } from '../utils/clusterFeatures';
 import districts from '../data/busanDistricts.json';
 import './Candidates.css';
@@ -34,6 +34,8 @@ export default function Candidates() {
   const result = useActivationCandidates(p.year, p.visitor);
   const analysis = { ...p.clusterResult, loading: !p.year || p.clusterResult.loading };
   const rows = result.data?.regions ?? [];
+  const names = getClusterNames(analysis.data, p.visitor);
+  const typeName = cluster => names[cluster] ?? '유형 정보 없음';
   const points = analysis.data?.points ?? [];
   const candidates = rows.filter(row => row.status === 'candidate').sort((a, b) => a.priority_rank - b.priority_rank);
   const filterKey = `${p.year}:${p.visitor}`;
@@ -49,7 +51,7 @@ export default function Candidates() {
   const colors = Object.fromEntries(rows.map(row => [row.sgg_cd, statuses.find(([status]) => status === row.status)[2]]));
   const types = Object.fromEntries(points.map(point => [point.sgg_cd, clusterColors[point.cluster - 1]]));
   const evidenceTooltips = Object.fromEntries(rows.map(row => [row.sgg_cd, <div className="candidate-tooltip" key={row.sgg_cd}>
-    <strong>{row.sgg_nm} · {row.status_label}</strong><span>군집 {row.cluster}</span>
+    <strong>{row.sgg_nm} · {row.status_label}</strong><span>{typeName(row.cluster)}</span>
     {row.candidate_types?.length > 0 && <span>{row.candidate_types.map(type => type.label).join(' · ')}</span>}
     <dl>
       <div><dt>{inflowLabel}</dt><dd>{row.metrics.external_ratio_pct == null ? '자료 없음' : `${format(row.metrics.external_ratio_pct, 1)}%`}</dd></div>
@@ -61,7 +63,7 @@ export default function Candidates() {
     {row.status === 'other' && row.active_checks && <p>활성 자동 제외 보류: {row.active_checks.filter(check => !check.passed).map(check => check.label).join(' · ')}</p>}
   </div>]));
   const clusterTooltips = Object.fromEntries(points.map(point => [point.sgg_cd, <div className="candidate-tooltip" key={point.sgg_cd}>
-    <strong>{point.sgg_nm} · 군집 {point.cluster}</strong>
+    <strong>{point.sgg_nm} · {typeName(point.cluster)}</strong>
     <dl>{clusterFeatures.map(feature => <div key={feature[0]}><dt>{feature[1]}</dt><dd>{formatClusterFeature(point.features, feature)}</dd></div>)}</dl>
   </div>]));
   return <>
@@ -95,9 +97,9 @@ export default function Candidates() {
       <div className="candidate-visual-card">
         <StateMessage result={analysis} label="관광 군집 지도를 불러오는 중입니다.">
           <BusanMap regionColors={types} defaultColor="#e0e5ee" regionTooltips={clusterTooltips}
-            regionDescriptions={Object.fromEntries(points.map(point => [point.sgg_cd, `${point.sgg_nm} · 군집 ${point.cluster}`]))} viewBox="28 -4 776 744"/>
+            regionDescriptions={Object.fromEntries(points.map(point => [point.sgg_cd, `${point.sgg_nm} · ${typeName(point.cluster)}`]))} viewBox="28 -4 776 744"/>
         </StateMessage>
-        <div className="candidate-map-legend">{clusterColors.slice(0, analysis.data?.cluster_count ?? 5).map((color, index) => <span key={index}><i style={{ background: color }}/>군집 {index + 1}</span>)}</div>
+        <div className="candidate-map-legend">{clusterColors.slice(0, analysis.data?.cluster_count ?? 0).map((color, index) => <span key={index}><i style={{ background: color }}/>{typeName(index + 1)}</span>)}</div>
       </div>
       <div className="candidate-visual-card">
         <StateMessage result={analysis} label="군집별 관광 특성을 불러오는 중입니다.">
@@ -111,7 +113,7 @@ export default function Candidates() {
       <div className="candidate-detail-grid">
       <section className="candidate-results" aria-label="선택 지역 상세 설명" aria-live="polite">
         {selected ? <article className="card candidate-region-card candidate-selected-detail">
-          <div className="candidate-region-heading"><h3>{selected.sgg_nm} 상세 설명</h3><span>{selected.status_label} · 군집 {selected.cluster}</span></div>
+          <div className="candidate-region-heading"><h3>{selected.sgg_nm} 상세 설명</h3><span>{selected.status_label} · {typeName(selected.cluster)}</span></div>
           <div className="candidate-type-tags">{selected.candidate_types?.map(type => <span key={type.key} className={`is-${type.key}`}>{type.label}</span>)}</div>
           <ul>{selected.reasons.map(reason => <li key={reason}>{reason}</li>)}</ul>
           {selected.eligible_candidate && selected.status === 'other' && <p className="candidate-detail-note">유형 조건 충족 · 우선 검토 순위 {selected.priority_rank}위</p>}
@@ -123,7 +125,7 @@ export default function Candidates() {
             ].map(([key, label, unit, digits]) => <div key={key}><span>{label}</span><strong>{selected.metrics[key] == null ? '자료 없음' : `${format(selected.metrics[key], digits)}${unit}`}</strong></div>)}
           </div>
           {clusterDescription && <div className="candidate-cluster-summary" style={{ '--cluster-color': clusterColors[selected.cluster - 1] }}>
-            <div className="candidate-cluster-summary-heading"><span>소속 군집 {selected.cluster} · {clusterMembers.length}개 구·군</span><strong>{clusterDescription.name}</strong></div>
+            <div className="candidate-cluster-summary-heading"><span>같은 유형 · {clusterMembers.length}개 구·군</span><strong>{clusterDescription.name}</strong></div>
             <p>{clusterDescription.description}</p>
             <div className="candidate-cluster-members" aria-label="같은 군집의 지역">{clusterMembers.map(member => <span key={member.sgg_cd} className={member.sgg_cd === selected.sgg_cd ? 'is-current' : undefined}>{member.sgg_nm}</span>)}</div>
           </div>}
@@ -178,7 +180,7 @@ export default function Candidates() {
           <p>조회·검색은 실제 방문 수와 다르고, 소비/방문 수는 개인별 지출액이 아니에요. 시설 수는 현재 자료 기준이며 낮은 값만으로 공급 부족을 단정하지 않아요. 이 선정 결과는 미래 성장률 예측이 아니에요.</p>
         </details>
       </details>
-      {selected && <CandidateAssistant key={`${selected.sgg_cd}:${p.year}`} region={selected} year={p.year}/>}
+      {selected && <CandidateAssistant key={`${selected.sgg_cd}:${p.year}`} region={selected} year={p.year} clusterName={typeName(selected.cluster)}/>}
     </>}
   </>;
 }
