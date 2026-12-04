@@ -1,5 +1,6 @@
 import { useEffect, useId, useMemo, useState } from 'react';
-import BusanWordCloud from './BusanWordCloud';
+import InterestBubbleChart from './InterestBubbleChart';
+import { INTEREST_BUBBLE_LIMIT } from '../utils/interestBubbleLayout';
 import { getInterestPlaces } from '../api/dashboard';
 import LoadingIndicator from './LoadingIndicator';
 import './InterestWordCloud.css';
@@ -33,6 +34,7 @@ export default function InterestWordCloud({ year, sggCd, audienceMode = false, c
     count: Number(row.search_count ?? row.visitor_count ?? 0),
   })).filter(word => word.name && word.count > 0).sort((a, b) => b.count - a.count), [current?.data]);
   const unit = source === 'navigation' ? '검색' : '콘텐츠 조회';
+  const visibleCount = Math.min(words.length, INTEREST_BUBBLE_LIMIT);
   return <section className={`card interest-cloud-card ${className}`} aria-labelledby={`${id}-title`}>
     <div className="interest-cloud-heading">
       <h3 id={`${id}-title`}>관심 관광지</h3>
@@ -54,11 +56,11 @@ export default function InterestWordCloud({ year, sggCd, audienceMode = false, c
         : current.error ? <div className="interest-cloud-message" role="alert">{current.error}
           <button type="button" onClick={() => setAttempt(value => value + 1)}>다시 시도</button></div>
           : !words.length ? <p className="interest-cloud-message">선택한 조건의 관심 관광지 자료가 없습니다.</p>
-            : <BusanWordCloud words={words} unit={unit} onHover={word => setActive(word ? { key, ...word } : null)}/>}
+            : <InterestBubbleChart words={words} unit={unit} onHover={word => setActive(word ? { key, ...word } : null)}/>}
     </div>
     <div className="interest-cloud-caption" aria-live="polite">
       {active?.key === key ? <><strong>{active.name}</strong><span>{unit} {format.format(active.count)}건</span></>
-        : <span>{source === 'navigation' ? '수집된 관광지 내비 검색 기준' : source === 'foreign' ? '외국어권 콘텐츠 조회 기준' : '언어권별 콘텐츠 조회 기준 · 실제 방문 수와 다릅니다.'}</span>}
+        : <span>{source === 'navigation' ? `관광지 내비 검색 상위 ${visibleCount}곳 · 버블 면적은 검색 수에 비례` : `${source === 'foreign' ? '외국어권' : '언어권별'} 콘텐츠 조회 상위 ${visibleCount}곳 · 버블 면적은 조회 수에 비례`}</span>}
     </div>
   </section>;
 }

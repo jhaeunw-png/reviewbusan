@@ -9,7 +9,7 @@ export default function Aside({ collapsed, onToggle }) {
     <aside className="aside">
       <Link className="aside-logo-area" to="/" aria-label="리:뷰산 홈">
         <div className="brand">
-          <img className="brand-logo" src="/busan-logo-transparent.png" alt="" aria-hidden="true" width="1306" height="1204" />
+          <img className="brand-logo" src="/busan-city-logo-v2.png" alt="" aria-hidden="true" width="1254" height="1254" />
           <div className="brand-text">
             <strong>{collapsed ? '리:' : '리:뷰산'}</strong>
             {!collapsed && <span>RE:VIEW BUSAN</span>}

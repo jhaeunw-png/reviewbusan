@@ -34,6 +34,7 @@
   height: auto;
   max-width: none;
   opacity: .16;
+  mix-blend-mode: multiply;
   pointer-events: none;
 }
 .brand-text { display: flex; flex-direction: column; white-space: nowrap; padding-top: 0; }
