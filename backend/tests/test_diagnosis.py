@@ -12,6 +12,38 @@ from services import diagnosis
 
 
 class DiagnosisTests(unittest.TestCase):
+    def test_reasoning_model_has_room_for_reasoning_and_visible_answer(self):
+        from types import SimpleNamespace
+        for model, budget in [('gpt-6-luna', 8192), ('gpt-4.1-mini', 1800)]:
+            with self.subTest(model=model), \
+                    patch('langchain.agents.create_agent') as factory, \
+                    patch('langchain_openai.ChatOpenAI') as llm:
+                factory.return_value.invoke.return_value = {'messages': [
+                    SimpleNamespace(content='완성된 상담 답변', tool_calls=[], response_metadata={})]}
+                result = diagnosis.generate_answer({}, '정책 상담', [], model)
+                self.assertEqual(result['answer'], '완성된 상담 답변')
+                self.assertEqual(llm.call_args.kwargs['max_tokens'], budget)
+                if model.startswith('gpt-6'):
+                    self.assertEqual(llm.call_args.kwargs['reasoning'], {'effort': 'low'})
+                    self.assertNotIn('temperature', llm.call_args.kwargs)
+
+    def test_truncated_answer_is_not_returned_or_cached(self):
+        from types import SimpleNamespace
+        with tempfile.TemporaryDirectory() as directory, \
+                patch.object(diagnosis_cache, 'CACHE_PATH', Path(directory) / 'answers.sqlite3'), \
+                patch.object(diagnosis, 'validate_filters'), \
+                patch.object(diagnosis, 'build_context', return_value={'filters': {}, 'latest_comparable_change': {}}), \
+                patch('langchain.agents.create_agent') as factory, \
+                patch('langchain_openai.ChatOpenAI'), \
+                patch.object(diagnosis_cache, 'put_cached') as cache_write, \
+                patch.dict(os.environ, {'OPENAI_API_KEY': 'test-only'}):
+            factory.return_value.invoke.return_value = {'messages': [SimpleNamespace(
+                content='중간에 끊긴 답변', tool_calls=[],
+                response_metadata={'incomplete_details': {'reason': 'max_output_tokens'}})]}
+            with self.assertRaisesRegex(ValueError, '답변 생성 한도'):
+                diagnosis.get_diagnosis('2026-01', '2026-12', '26200')
+            cache_write.assert_not_called()
+
     def test_interest_evidence_is_prefetched_with_actual_period_and_scope(self):
         connection = MagicMock()
         connection.execute.side_effect = [

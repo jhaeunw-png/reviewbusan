@@ -14,7 +14,7 @@ from services import dashboard, clusters
 from services.validation import validate_filters, previous_year, month_range
 
 logger = logging.getLogger(__name__)
-PROMPT_VERSION = 'regional-diagnosis-v6'
+PROMPT_VERSION = 'regional-diagnosis-v7'
 LOCKS = [threading.Lock() for _ in range(32)]
 SYSTEM_PROMPT = '''부산 관광 취약 지역과 발전 잠재력이 있는 지역을 발굴하는 데이터 분석가입니다. 자연스러운 한국어로 답하세요.
 제공된 선택 조건과 실제 수치만 근거로 진단하세요. 부족한 자료는 스키마 확인 후 SELECT SQL 도구로 보충할 수 있습니다.
@@ -180,15 +180,22 @@ def generate_answer(context, question, history, model, purpose=None):
     if purpose:
         from services.candidate_assistance import TASK_PROMPTS
         prompt += '\n이 대화의 용도별 응답 규칙(초기 종합진단 형식 대신 적용):\n' + TASK_PROMPTS[purpose]
-    # GPT-6 reasoning models reject custom temperature values.
-    model_options = {'use_responses_api': True} if model.startswith('gpt-6') else {'temperature': 0}
-    llm = ChatOpenAI(model=model, timeout=35, max_retries=0, max_tokens=1800, **model_options)
+    # Reasoning and visible answer tokens share the same output budget.
+    reasoning_model = model.startswith('gpt-6')
+    model_options = {'use_responses_api': True, 'reasoning': {'effort': 'low'}} if reasoning_model else {'temperature': 0}
+    llm = ChatOpenAI(model=model, timeout=60 if reasoning_model else 35, max_retries=0,
+                     max_tokens=8192 if reasoning_model else 1800, **model_options)
     agent = create_agent(model=llm, tools=tools, system_prompt=prompt)
     messages = [{'role': 'user', 'content': f'조회 조건과 검증된 기초 자료:\n{_json(context)}'}]
     messages.extend(history)
     messages.append({'role': 'user', 'content': question or '선택 지역을 종합 진단해 주세요. 필요한 경우 추가 자료를 조회하세요.'})
     result = agent.invoke({'messages': messages}, config={'recursion_limit': 12})
     last = result['messages'][-1]
+    metadata = getattr(last, 'response_metadata', {}) or {}
+    if (metadata.get('incomplete_details') or {}).get('reason') == 'max_output_tokens':
+        logger.warning('Diagnosis output token limit reached: model=%s usage=%s',
+                       model, getattr(last, 'usage_metadata', None))
+        raise ValueError(502, '답변 생성 한도에 도달했습니다. 질문 범위를 좁혀 다시 시도해 주세요.')
     content = last.content
     if isinstance(content, list):
         content = '\n'.join(block.get('text', '') for block in content if isinstance(block, dict))
